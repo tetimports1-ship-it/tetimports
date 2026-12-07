@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head> <meta name="google-site-verification" content="kfn_P7O8c7g5q0SrpGUe6XN1dTgrmG_8E0Hfm1wVR2I" />
+<head>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-289GHZG5N4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-289GHZG5N4');
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
+        if (a) gtag('event', a.href.indexOf('tel:') === 0 ? 'click_call' : 'click_whatsapp', {link_url: a.href});
+      });
+    </script>
+ <meta name="google-site-verification" content="kfn_P7O8c7g5q0SrpGUe6XN1dTgrmG_8E0Hfm1wVR2I" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
