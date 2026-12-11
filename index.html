@@ -1,17 +1,113 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-289GHZG5N4"></script>
+    <!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-289GHZG5N4');
-      document.addEventListener('click', function(e) {
-        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
-        if (a) gtag('event', a.href.indexOf('tel:') === 0 ? 'click_call' : 'click_whatsapp', {link_url: a.href});
-      });
+      var TT_GA_ID = 'G-289GHZG5N4';
+      var TT_CLARITY_ID = 'zrib46iwpa'; /* projeto Clarity "T&T Imports" */
+      window.__ttAnalyticsOn = false;
+      function ttEvent(name, params) {
+        if (window.__ttAnalyticsOn && typeof gtag === 'function') gtag('event', name, params || {});
+      }
+      function ttLoadAnalytics() {
+        if (window.__ttAnalyticsOn) return;
+        window.__ttAnalyticsOn = true;
+        /* GA4 */
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TT_GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', TT_GA_ID);
+        /* Microsoft Clarity */
+        if (TT_CLARITY_ID && TT_CLARITY_ID !== 'CLARITY_PROJECT_ID') {
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,'clarity','script',TT_CLARITY_ID);
+        }
+        ttInitEngagement();
+      }
+      function ttButtonLocation(a) {
+        var sec = a.closest('section[id], footer, header');
+        if (sec && sec.id) return sec.id;
+        if (sec && sec.tagName === 'FOOTER') return 'footer';
+        if (sec && sec.tagName === 'HEADER') return 'header';
+        var cls = (a.className || '').toString();
+        if (cls.indexOf('fixed') !== -1) return 'flutuante';
+        var txt = (a.textContent || '').trim().slice(0, 40);
+        return txt || 'desconhecido';
+      }
+      function ttInitEngagement() {
+        var start = Date.now();
+        /* Tempo na página: 10s, 30s, 60s, 120s, 180s, 300s, 600s */
+        [10, 30, 60, 120, 180, 300, 600].forEach(function(sec) {
+          setTimeout(function() {
+            ttEvent('time_on_page', {threshold_seconds: sec});
+          }, sec * 1000);
+        });
+        /* Tempo final ao sair da página */
+        window.addEventListener('pagehide', function() {
+          ttEvent('time_on_page_final', {seconds: Math.round((Date.now() - start) / 1000), transport_type: 'beacon'});
+        });
+        /* Scroll: 25%, 50%, 75%, 100% */
+        var depths = [25, 50, 75, 100], seen = {};
+        window.addEventListener('scroll', function() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h <= 0) return;
+          var pct = Math.round((window.scrollY / h) * 100);
+          depths.forEach(function(d) {
+            if (pct >= d && !seen[d]) { seen[d] = true; ttEvent('scroll_depth', {percent: d}); }
+          });
+        }, {passive: true});
+        /* Seções vistas */
+        var sections = {inicio: 'hero', modelos: 'modelos', vantagens: 'vantagens', servicos: 'servicos', lojas: 'lojas', faq: 'faq', 'test-drive': 'test-drive', 'black-friday': 'black-friday'};
+        if ('IntersectionObserver' in window) {
+          var viewed = {};
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !viewed[id]) { viewed[id] = true; ttEvent('section_view', {section: sections[id] || id}); }
+            });
+          }, {threshold: 0.3});
+          Object.keys(sections).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+        /* Cliques: WhatsApp, telefone, e-mail, links externos */
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = ttButtonLocation(a);
+          if (href.indexOf('tel:') === 0) {
+            ttEvent('click_call', {link_url: href, button_location: loc});
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+            ttEvent('click_whatsapp', {link_url: href, button_location: loc});
+          } else if (href.indexOf('mailto:') === 0) {
+            ttEvent('click_email', {link_url: href, button_location: loc});
+          } else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+            ttEvent('click_outbound', {link_url: href, button_location: loc});
+          }
+        });
+        /* FAQ aberta, pergunta por pergunta */
+        document.querySelectorAll('#faq details').forEach(function(d) {
+          d.addEventListener('toggle', function() {
+            if (d.open) {
+              var q = (d.querySelector('summary span') || d.querySelector('summary') || {}).textContent || '';
+              ttEvent('faq_open', {question: q.trim().slice(0, 120)});
+            }
+          });
+        });
+      }
+      /* Carrega imediatamente se o consentimento já foi dado antes */
+      try {
+        if (localStorage.getItem('tt-cookie-consent') === 'accepted') ttLoadAnalytics();
+      } catch (e) {}
     </script>
     <!-- Meta Pixel -->
     <script>
@@ -1371,7 +1467,7 @@
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
                 <p>© 2026 T&amp;T Imports — Todos os direitos reservados. Taubaté - SP.</p>
-                <p>Motos e Scooters Elétricas até 32 km/h • Sem CNH e Sem Emplacamento.</p>
+                <p>Motos e Scooters Elétricas até 32 km/h • Sem CNH e Sem Emplacamento. • <button id="tt-cookie-settings" type="button" class="underline hover:text-brand-cyan">Preferências de cookies</button></p>
             </div>
 
             <!-- SEO Local: Cidades Atendidas e Especialidades -->
@@ -1429,6 +1525,42 @@
                 });
             });
         });
+    </script>
+    <!-- Banner de cookies (LGPD) -->
+    <div id="tt-cookie-banner" class="fixed bottom-0 inset-x-0 z-50 hidden" role="dialog" aria-label="Preferências de cookies">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+            <div class="bg-brand-navy border border-white/15 rounded-2xl shadow-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <p class="text-sm text-slate-200 leading-relaxed flex-1">
+                    <strong class="text-white">Nós usamos cookies</strong> para entender como você usa nosso site (visitas, cliques e tempo de navegação) e melhorar sua experiência. Não coletamos nome, telefone, e-mail nem o conteúdo das mensagens que você escreve no WhatsApp. Você pode aceitar ou recusar — sua escolha fica salva e pode ser alterada a qualquer momento em “Preferências de cookies” no rodapé.
+                </p>
+                <div class="flex gap-3 shrink-0">
+                    <button id="tt-cookie-refuse" type="button" class="px-5 py-2.5 rounded-full border border-white/25 text-white font-bold text-sm hover:bg-white/10 transition-colors">Recusar</button>
+                    <button id="tt-cookie-accept" type="button" class="px-5 py-2.5 rounded-full bg-brand-cyan text-slate-950 font-extrabold text-sm hover:brightness-110 transition">Aceitar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var KEY = 'tt-cookie-consent';
+            var banner = document.getElementById('tt-cookie-banner');
+            function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+            function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+            function show() { banner.classList.remove('hidden'); }
+            function hide() { banner.classList.add('hidden'); }
+            document.getElementById('tt-cookie-accept').addEventListener('click', function() {
+                set('accepted'); hide();
+                if (typeof ttLoadAnalytics === 'function') ttLoadAnalytics();
+            });
+            document.getElementById('tt-cookie-refuse').addEventListener('click', function() {
+                var wasAccepted = get() === 'accepted';
+                set('refused'); hide();
+                if (wasAccepted) location.reload(); /* para de carregar o rastreamento após a recusa */
+            });
+            document.getElementById('tt-cookie-settings').addEventListener('click', function() { show(); });
+            if (!get()) show();
+        })();
     </script>
 </body>
 </html>
