@@ -10,14 +10,25 @@
 
 ## Modelos
 
-TTX, Cappuccino, CQ, TANK, X18, SUÍÇA e N9 (scooters elétricas DAISA, até 32 km/h).
+- [TTX](https://tetimports1-ship-it.github.io/tetimports/modelos/ttx/): scooter elétrica esportiva, até 32 km/h, sem CNH e sem IPVA.
+- [Cappuccino](https://tetimports1-ship-it.github.io/tetimports/modelos/cappuccino/): scooter elétrica retrô, até 32 km/h, sem CNH e sem IPVA.
+- [CQ](https://tetimports1-ship-it.github.io/tetimports/modelos/cq/): scooter elétrica tech urbana, até 32 km/h, sem CNH e sem IPVA.
+- [TANK](https://tetimports1-ship-it.github.io/tetimports/modelos/tank/): scooter elétrica robusta, até 32 km/h, sem CNH e sem IPVA.
+- [X18](https://tetimports1-ship-it.github.io/tetimports/modelos/x18/): scooter elétrica fat bike / chopper, até 32 km/h, sem CNH e sem IPVA.
+- [SUÍÇA](https://tetimports1-ship-it.github.io/tetimports/modelos/suica/): scooter elétrica clássica moderna, até 32 km/h, sem CNH e sem IPVA.
+- [N9](https://tetimports1-ship-it.github.io/tetimports/modelos/n9/): scooter elétrica urbana, até 32 km/h, sem CNH e sem IPVA.
 
 ## Serviços
 
 - Test drive gratuito nas duas lojas (agendamento pelo site ou WhatsApp)
-- Assistência técnica e peças de reposição
+- Assistência técnica e peças de reposição, inclusive para scooters compradas em outro lugar
+- Garantia de 6 meses (motor, bateria e painel)
+- Financiamento T&T no boleto, Pix e cartão em até 12x
+- [Página de serviços](https://tetimports1-ship-it.github.io/tetimports/servicos/): test drive, assistência, garantia, rastreamento e financiamento.
 - Rastreamento e bloqueio do motor pelo aplicativo (opcional), com possibilidade de indenização pela tabela FIPE conforme as condições do serviço contratado
 
 ## Site
 
 - [Página principal](https://tetimports1-ship-it.github.io/tetimports/): modelos, vantagens, serviços, lojas, perguntas frequentes e agendamento de test drive.
+- [Modelos](https://tetimports1-ship-it.github.io/tetimports/modelos/): os 7 modelos com ficha técnica.
+- [Blog](https://tetimports1-ship-it.github.io/tetimports/blog/): guias sobre CNH, IPVA, autonomia, bateria e custos.
