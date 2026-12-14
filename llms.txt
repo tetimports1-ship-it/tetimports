@@ -1,0 +1,23 @@
+# T&T Imports
+
+> Loja de scooters e motos elétricas em Taubaté-SP, Brasil. Scooters elétricas de até 32 km/h, sem CNH e sem IPVA, com test drive, assistência técnica local e garantia de 6 meses (motor, bateria e painel). Pagamento no Pix, cartão em até 12x ou financiamento T&T.
+
+## Lojas
+
+- Loja 1: Av. Brg. Faria Lima, 688, Jardim Maria Augusta, Taubaté-SP, 12070-000. Seg–Sex 09:00–18:00, Sáb 09:00–13:00.
+- Loja 2: Praça Félix Guisard, 63-A, Centro, Taubaté-SP, 12020-350. Seg–Sex 09:00–18:00.
+- Telefone/WhatsApp: (12) 3411-6581 — https://wa.me/551234116581
+
+## Modelos
+
+TTX, Cappuccino, CQ, TANK, X18, SUÍÇA e N9 (scooters elétricas DAISA, até 32 km/h).
+
+## Serviços
+
+- Test drive gratuito nas duas lojas (agendamento pelo site ou WhatsApp)
+- Assistência técnica e peças de reposição
+- Rastreamento e bloqueio do motor pelo aplicativo (opcional), com possibilidade de indenização pela tabela FIPE conforme as condições do serviço contratado
+
+## Site
+
+- [Página principal](https://tetimports1-ship-it.github.io/tetimports/): modelos, vantagens, serviços, lojas, perguntas frequentes e agendamento de test drive.

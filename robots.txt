@@ -1,0 +1,25 @@
+# T&T Imports — scooters elétricas em Taubaté-SP
+# Aberto para buscadores e assistentes de IA (Google, Bing, ChatGPT, Gemini, Copilot, Meta AI, Perplexity)
+
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Meta-WebIndexer
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://tetimports1-ship-it.github.io/tetimports/sitemap.xml
