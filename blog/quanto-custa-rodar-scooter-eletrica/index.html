@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
+    <script>
+      var TT_GA_ID = 'G-289GHZG5N4';
+      var TT_CLARITY_ID = 'zrib46iwpa'; /* projeto Clarity "T&T Imports" */
+      window.__ttAnalyticsOn = false;
+      function ttEvent(name, params) {
+        if (window.__ttAnalyticsOn && typeof gtag === 'function') gtag('event', name, params || {});
+      }
+      function ttLoadAnalytics() {
+        if (window.__ttAnalyticsOn) return;
+        window.__ttAnalyticsOn = true;
+        /* GA4 */
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TT_GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', TT_GA_ID);
+        /* Microsoft Clarity */
+        if (TT_CLARITY_ID && TT_CLARITY_ID !== 'CLARITY_PROJECT_ID') {
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,'clarity','script',TT_CLARITY_ID);
+        }
+        ttInitEngagement();
+      }
+      function ttButtonLocation(a) {
+        var sec = a.closest('section[id], footer, header');
+        if (sec && sec.id) return sec.id;
+        if (sec && sec.tagName === 'FOOTER') return 'footer';
+        if (sec && sec.tagName === 'HEADER') return 'header';
+        var cls = (a.className || '').toString();
+        if (cls.indexOf('fixed') !== -1) return 'flutuante';
+        var txt = (a.textContent || '').trim().slice(0, 40);
+        return txt || 'desconhecido';
+      }
+      function ttInitEngagement() {
+        var start = Date.now();
+        /* Tempo na página: 10s, 30s, 60s, 120s, 180s, 300s, 600s */
+        [10, 30, 60, 120, 180, 300, 600].forEach(function(sec) {
+          setTimeout(function() {
+            ttEvent('time_on_page', {threshold_seconds: sec});
+          }, sec * 1000);
+        });
+        /* Tempo final ao sair da página */
+        window.addEventListener('pagehide', function() {
+          ttEvent('time_on_page_final', {seconds: Math.round((Date.now() - start) / 1000), transport_type: 'beacon'});
+        });
+        /* Scroll: 25%, 50%, 75%, 100% */
+        var depths = [25, 50, 75, 100], seen = {};
+        window.addEventListener('scroll', function() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h <= 0) return;
+          var pct = Math.round((window.scrollY / h) * 100);
+          depths.forEach(function(d) {
+            if (pct >= d && !seen[d]) { seen[d] = true; ttEvent('scroll_depth', {percent: d}); }
+          });
+        }, {passive: true});
+        /* Seções vistas */
+        var sections = {inicio: 'hero', modelos: 'modelos', vantagens: 'vantagens', servicos: 'servicos', lojas: 'lojas', faq: 'faq', 'test-drive': 'test-drive', 'black-friday': 'black-friday'};
+        if ('IntersectionObserver' in window) {
+          var viewed = {};
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !viewed[id]) { viewed[id] = true; ttEvent('section_view', {section: sections[id] || id}); }
+            });
+          }, {threshold: 0.3});
+          Object.keys(sections).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+        /* Cliques: WhatsApp, telefone, e-mail, links externos */
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = ttButtonLocation(a);
+          if (href.indexOf('tel:') === 0) {
+            ttEvent('click_call', {link_url: href, button_location: loc});
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+            ttEvent('click_whatsapp', {link_url: href, button_location: loc});
+          } else if (href.indexOf('mailto:') === 0) {
+            ttEvent('click_email', {link_url: href, button_location: loc});
+          } else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+            ttEvent('click_outbound', {link_url: href, button_location: loc});
+          }
+        });
+        /* FAQ aberta, pergunta por pergunta */
+        document.querySelectorAll('#faq details').forEach(function(d) {
+          d.addEventListener('toggle', function() {
+            if (d.open) {
+              var q = (d.querySelector('summary span') || d.querySelector('summary') || {}).textContent || '';
+              ttEvent('faq_open', {question: q.trim().slice(0, 120)});
+            }
+          });
+        });
+      }
+      /* Carrega imediatamente se o consentimento já foi dado antes */
+      try {
+        if (localStorage.getItem('tt-cookie-consent') === 'accepted') ttLoadAnalytics();
+      } catch (e) {}
+    </script>
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1173445655653714');
+      fbq('track', 'PageView');
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+        if (a) fbq('track', 'Contact');
+      });
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quanto custa rodar de scooter elétrica? | Blog T&T Imports Taubaté</title>
+    <meta name="description" content="Com exemplos transparentes: o custo de energia por km de uma scooter elétrica é uma fração do custo da gasolina. Veja o cálculo e as hipóteses.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="T&T Imports">
+    <link rel="canonical" href="https://tetimports1-ship-it.github.io/tetimports/blog/quanto-custa-rodar-scooter-eletrica/">
+    <meta name="geo.region" content="BR-SP">
+    <meta name="geo.placename" content="Taubaté">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://tetimports1-ship-it.github.io/tetimports/blog/quanto-custa-rodar-scooter-eletrica/">
+    <meta property="og:site_name" content="T&T Imports Motos Elétricas">
+    <meta property="og:title" content="Quanto custa rodar de scooter elétrica? | Blog T&T Imports Taubaté">
+    <meta property="og:description" content="Com exemplos transparentes: o custo de energia por km de uma scooter elétrica é uma fração do custo da gasolina. Veja o cálculo e as hipóteses.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#020817',
+                            navy: '#061436',
+                            card: '#0B1D48',
+                            blue: '#0055FF',
+                            cyan: '#00A3FF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #020817;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            overflow-y: visible !important;
+            height: auto !important;
+            touch-action: pan-y;
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 70% 30%, rgba(0, 85, 255, 0.28) 0%, rgba(0, 163, 255, 0.08) 40%, rgba(2, 8, 23, 0) 70%);
+        }
+        .card-hover {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -10px rgba(0, 85, 255, 0.25);
+            border-color: rgba(0, 163, 255, 0.5);
+        }
+        .prose-tt p { margin-bottom: 1rem; line-height: 1.75; color: #CBD5E1; }
+        .prose-tt ul { margin: 0 0 1rem 1.25rem; list-style: disc; color: #CBD5E1; line-height: 1.75; }
+        .prose-tt li { margin-bottom: 0.35rem; }
+        .prose-tt strong { color: #FFFFFF; }
+        .prose-tt a { color: #00A3FF; text-decoration: underline; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Quanto custa rodar de scooter elétrica?",
+  "description": "Com exemplos transparentes: o custo de energia por km de uma scooter elétrica é uma fração do custo da gasolina. Veja o cálculo e as hipóteses.",
+  "datePublished": "2026-12-14",
+  "author": {
+    "@type": "Organization",
+    "name": "T&T Imports",
+    "url": "https://tetimports1-ship-it.github.io/tetimports/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "T&T Imports",
+    "url": "https://tetimports1-ship-it.github.io/tetimports/"
+  },
+  "mainEntityOfPage": "https://tetimports1-ship-it.github.io/tetimports/blog/quanto-custa-rodar-scooter-eletrica/"
+}
+    </script>
+</head>
+<body class="antialiased selection:bg-brand-blue selection:text-white">
+
+    <!-- Barra Superior Informativa -->
+    <div class="bg-gradient-to-r from-brand-navy via-brand-blue to-brand-navy text-white text-xs sm:text-sm py-2 px-4 text-center font-medium border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
+            <span><i class="fa-solid fa-bolt text-yellow-300 mr-1.5"></i>Até 32 km/h: <strong>Não exige CNH nem emplacamento!</strong></span>
+            <span class="hidden md:inline text-white/60">|</span>
+            <span><i class="fa-solid fa-location-dot text-cyan-300 mr-1.5"></i>2 Lojas em Taubaté - SP (Centro &amp; Jardim Maria Augusta)</span>
+        </div>
+    </div>
+
+    <!-- Header / Navegação -->
+    <header class="relative z-40 bg-brand-dark/95 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="../../" class="flex items-center gap-3 group" aria-label="T&T Imports Início">
+                    <svg class="w-11 h-11 text-brand-cyan group-hover:scale-105 transition-transform" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 42V30C30 18.9543 38.9543 10 50 10C61.0457 10 70 18.9543 70 30V42" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+                        <rect x="16" y="40" width="68" height="50" rx="14" stroke="currentColor" stroke-width="9"/>
+                        <path d="M33 58C42.5 50.5 57.5 50.5 67 58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M40 68C46 63.5 54 63.5 60 68" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+                        <circle cx="50" cy="77" r="4.5" fill="currentColor"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-extrabold text-2xl tracking-tight text-white">T&amp;T</span>
+                        <span class="font-display font-bold text-xs tracking-[0.22em] text-brand-cyan">IMPORTS</span>
+                    </div>
+                </a>
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="../../" class="hover:text-white transition-colors">Início</a>
+                    <a href="../../#modelos" class="hover:text-white transition-colors">Modelos (7)</a>
+                    <a href="../../#vantagens" class="hover:text-white transition-colors">Sem CNH &amp; Sem IPVA</a>
+                    <a href="../../lojas/faria-lima/" class="hover:text-white transition-colors">Loja Faria Lima</a>
+                    <a href="../../lojas/centro/" class="hover:text-white transition-colors">Loja Centro</a>
+                    <a href="../../blog/" class="hover:text-white transition-colors">Blog</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <a href="https://www.instagram.com/tetimportsmoto/" target="_blank" rel="noopener noreferrer" aria-label="Instagram T&T Imports" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-colors">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="https://wa.me/551234116581" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-500/20 transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">WhatsApp</span>
+                        <span class="sm:hidden">Contato</span>
+                    </a>
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10" aria-label="Abrir Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-navy border-b border-white/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="../../" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Início</a>
+            <a href="../../#modelos" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Modelos Disponíveis (7)</a>
+            <a href="../../#vantagens" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Sem CNH &amp; Sem IPVA</a>
+            <a href="../../lojas/faria-lima/" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Loja Faria Lima</a>
+            <a href="../../lojas/centro/" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Loja Centro</a>
+            <a href="../../blog/" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 font-medium">Blog</a>
+        </div>
+    </header>
+
+    <main>
+    <article>
+    <section class="relative overflow-hidden hero-glow pt-12 pb-12 lg:pt-16 border-b border-white/10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <a href="../../blog/" class="text-brand-cyan font-semibold text-sm"><i class="fa-solid fa-arrow-left mr-1"></i> Voltar ao blog</a>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-4">Quanto custa rodar de scooter elétrica?</h1>
+            <p class="text-slate-400 text-sm mt-4">Por T&amp;T Imports • Taubaté - SP • 14 de dezembro de 2026</p>
+            <div class="mt-8"><div class="rounded-3xl overflow-hidden border border-white/10 bg-brand-navy aspect-[4/3]">
+                <img src="../../img/x18.jpg" alt="Scooter elétrica X18 preta e vermelha da T&T Imports" loading="lazy" class="w-full h-full object-cover" onerror="this.parentElement.style.display='none'">
+            </div></div>
+        </div>
+    </section>
+    <section class="py-12 lg:py-16 bg-brand-dark">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose-tt">
+
+            <p><strong>Rodar de scooter elétrica custa uma fração do que custa rodar de moto ou carro a gasolina — nos exemplos abaixo, algo em torno de 2 a 4 reais a cada 100 km em energia, contra dezenas de reais em combustível.</strong> Não é promessa de vendedor: é conta aberta, com as hipóteses explícitas para você refazer com os preços da sua cidade. Os valores são <strong>exemplos</strong> e mudam com a tarifa de energia, o preço da gasolina e o seu jeito de pilotar.</p>
+
+            <h2 class="font-display font-extrabold text-2xl text-white mt-10 mb-4">Quanto custa carregar a bateria?</h2>
+            <p>Uma scooter elétrica autopropelida típica consome, em uso urbano, algo na faixa de <strong>1,5 a 2,5 kWh a cada 100 km</strong> (hipótese de cálculo — varia com modelo, peso, subidas e velocidade). A conta é simples:</p>
+            <ul>
+                <li>Consumo de exemplo: <strong>2 kWh a cada 100 km</strong>.</li>
+                <li>Tarifa residencial de exemplo em São Paulo, já com impostos e bandeiras: cerca de <strong>1 real por kWh</strong> (confira a sua conta de luz — a tarifa real varia por distribuidora e bandeira tarifária).</li>
+                <li>Resultado do exemplo: <strong>cerca de 2 reais a cada 100 km</strong> em energia.</li>
+            </ul>
+            <p>Ou seja: uma carga completa custa pouco na conta de luz, e carregar em casa, na tomada comum, leva algumas horas — normalmente você carrega à noite e acorda com a scooter pronta.</p>
+
+            <h2 class="font-display font-extrabold text-2xl text-white mt-10 mb-4">E a gasolina, no mesmo trajeto?</h2>
+            <p>Usando hipóteses igualmente explícitas:</p>
+            <ul>
+                <li>Moto a gasolina econômica: exemplo de <strong>35 km por litro</strong> no uso urbano.</li>
+                <li>Gasolina de exemplo: <strong>6 reais por litro</strong> (confira o preço no seu posto).</li>
+                <li>Resultado do exemplo: 100 km ÷ 35 km/l × 6 reais ≈ <strong>17 reais a cada 100 km</strong> só de combustível.</li>
+                <li>Carro popular no trânsito urbano consome bem mais — facilmente o dobro ou o triplo disso por km.</li>
+            </ul>
+            <p>Mesmo mudando as hipóteses dentro de faixas razoáveis, a ordem de grandeza se mantém: <strong>a energia da scooter custa várias vezes menos que a gasolina</strong> para o mesmo deslocamento urbano.</p>
+
+            <h2 class="font-display font-extrabold text-2xl text-white mt-10 mb-4">Um exemplo de mês de uso</h2>
+            <ul>
+                <li>Trajeto de exemplo: <strong>20 km por dia</strong>, 22 dias por mês = 440 km/mês.</li>
+                <li>Scooter elétrica (hipóteses acima): cerca de <strong>9 reais por mês</strong> em energia.</li>
+                <li>Moto a gasolina (hipóteses acima): cerca de <strong>75 reais por mês</strong> só de combustível.</li>
+                <li>Ônibus ou aplicativo todo dia: some as passagens/corridas do mês e compare — para muita gente, é a conta que mais pesa.</li>
+            </ul>
+
+            <h2 class="font-display font-extrabold text-2xl text-white mt-10 mb-4">E a manutenção?</h2>
+            <p>A scooter elétrica tem <strong>muito menos peças móveis</strong> que um veículo a combustão: sem troca de óleo, sem vela, sem correia de transmissão complexa, sem escapamento. Os itens de desgaste são os de qualquer veículo de duas rodas — pneus, freios, rolamentos — e a <strong>bateria</strong>, que um dia precisará ser substituída após muitos ciclos de carga. Na T&amp;T Imports, você tem <strong>assistência técnica local e garantia de 6 meses</strong> em motor, bateria e painel, sem depender de peça importada por conta própria.</p>
+            <p>E lembre: autopropelido de até 32 km/h <strong>não paga IPVA, não tem placa nem licenciamento</strong> — explicamos em <a href="../../blog/scooter-eletrica-paga-ipva-precisa-de-placa/">scooter elétrica paga IPVA e precisa de placa?</a> e também <a href="../../blog/precisa-de-cnh-scooter-eletrica/">não exige CNH</a>.</p>
+
+            <h2 class="font-display font-extrabold text-2xl text-white mt-10 mb-4">Perguntas frequentes</h2>
+            <p><strong>Os valores são garantidos?</strong> Não — são exemplos com hipóteses declaradas. Sua tarifa de energia, o preço da gasolina e o seu trajeto mudam o resultado. A conta acima serve para você refazer com os seus números.</p>
+            <p><strong>Carregar toda noite estraga a bateria?</strong> Baterias de lítio modernas lidam bem com cargas parciais frequentes. Evite deixar a scooter parada por semanas com a bateria totalmente vazia ou totalmente cheia.</p>
+            <p><strong>Vale a pena para o meu trajeto?</strong> Depende da distância, das subidas e de onde você pode carregar. Traga seu trajeto para a loja: a gente simula com você e você testa o modelo no percurso real.</p>
+
+            
+            <div class="mt-12 bg-brand-navy/60 border border-white/10 rounded-3xl p-6 sm:p-8">
+                <h2 class="font-display font-extrabold text-2xl text-white">Quer testar antes de decidir?</h2>
+                <p class="text-slate-300 mt-3 leading-relaxed">Agende um test drive gratuito em uma das nossas duas lojas em Taubaté: <a href="../../lojas/faria-lima/" class="text-brand-cyan underline">Av. Brg. Faria Lima, 688 (Jardim Maria Augusta)</a> ou <a href="../../lojas/centro/" class="text-brand-cyan underline">Praça Félix Guisard, 63-A (Centro)</a>. Você anda, compara os modelos lado a lado e tira todas as dúvidas com a equipe, sem compromisso.</p>
+                <div class="flex flex-wrap gap-3 mt-6">
+                    <a href="../../#test-drive" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-cyan text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors">
+                        <i class="fa-solid fa-calendar-check"></i> Agendar test drive
+                    </a>
+                    <a href="https://wa.me/551234116581" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-5 py-3 rounded-xl transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Chamar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    </article>
+    </main>
+
+    <footer class="bg-[#010510] border-t border-white/10 pt-14 pb-12 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-9 h-9 text-brand-cyan" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 42V30C30 18.9543 38.9543 10 50 10C61.0457 10 70 18.9543 70 30V42" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+                        <rect x="16" y="40" width="68" height="50" rx="14" stroke="currentColor" stroke-width="9"/>
+                        <path d="M33 58C42.5 50.5 57.5 50.5 67 58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+                        <path d="M40 68C46 63.5 54 63.5 60 68" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
+                        <circle cx="50" cy="77" r="4.5" fill="currentColor"/>
+                    </svg>
+                        <div class="leading-none">
+                            <span class="font-display font-extrabold text-xl text-white block">T&amp;T</span>
+                            <span class="font-display font-bold text-[10px] tracking-[0.22em] text-brand-cyan">IMPORTS</span>
+                        </div>
+                    </div>
+                    <p class="text-xs leading-relaxed">
+                        Referência em motos e scooters elétricas autopropelidas, oficina especializada e rastreamento veicular em Taubaté e Vale do Paraíba.
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        T&amp;T Rastreamento / T&amp;T Imports<br>
+                        CNPJ: 24.409.784/0001-74
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-3">Modelos Disponíveis</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="../../#modelos" class="hover:text-brand-cyan transition-colors">Modelo N9 — Urbana</a></li>
+                        <li><a href="../../#modelos" class="hover:text-brand-cyan transition-colors">Modelo X18 — Fat Bike / Chopper</a></li>
+                        <li><a href="../../#modelos" class="hover:text-brand-cyan transition-colors">Modelo Tank Geração 1</a></li>
+                        <li><a href="../../#modelos" class="hover:text-brand-cyan transition-colors">Modelo Suíça — Clássica Moderna</a></li>
+                        <li><a href="../../#modelos" class="hover:text-brand-cyan transition-colors">Modelo CQ — Tech Urbana</a></li>
+                        <li><a href="../../#modelos" class="hover:text-brand-cyan transition-colors">Modelo Cappuccino — Retrô</a></li>
+                        <li><a href="../../#modelos" class="hover:text-brand-cyan transition-colors">Modelo TTX — Esportiva</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-3">Nossas Lojas em Taubaté - SP</h4>
+                    <ul class="space-y-3 text-xs">
+                        <li>
+                            <strong class="text-slate-200 block">Unidade Jardim Maria Augusta:</strong>
+                            Av. Brigadeiro José Vicente de Faria Lima, 688 - CEP 12070-000<br>
+                            <a href="../../lojas/faria-lima/" class="hover:text-brand-cyan transition-colors">Ver página da loja</a>
+                        </li>
+                        <li>
+                            <strong class="text-slate-200 block">Unidade Centro:</strong>
+                            Praça Félix Guisard, 63 - A - Centro - CEP 12020-350<br>
+                            <a href="../../lojas/centro/" class="hover:text-brand-cyan transition-colors">Ver página da loja</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-3">Atendimento &amp; Redes</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li>
+                            <a href="https://wa.me/551234116581" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-emerald-400 hover:underline font-semibold">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                (12) 3411-6581 (WhatsApp)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/tetimportsmoto/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-200 hover:text-brand-cyan">
+                                <i class="fa-brands fa-instagram text-base text-pink-400"></i>
+                                @tetimportsmoto
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../../blog/" class="inline-flex items-center gap-2 text-slate-200 hover:text-brand-cyan">
+                                <i class="fa-solid fa-newspaper text-base text-brand-cyan"></i>
+                                Blog T&amp;T Imports
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="mt-5">
+                        <a href="https://wa.me/551234116581" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-5 py-3 rounded-full shadow-lg transition-transform hover:scale-105">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span class="text-sm">Falar no WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 T&amp;T Imports — Todos os direitos reservados. Taubaté - SP.</p>
+                <p>Motos e Scooters Elétricas até 32 km/h • Sem CNH e Sem Emplacamento. • <button id="tt-cookie-settings" type="button" class="underline hover:text-brand-cyan">Preferências de cookies</button></p>
+            </div>
+            <div class="mt-4 pt-4 border-t border-white/5 text-[11px] text-slate-500 leading-relaxed">
+                <strong>Cidades Atendidas no Vale do Paraíba:</strong> Taubaté (Centro e Jardim Maria Augusta), Tremembé, Pindamonhangaba, Caçapava, São José dos Campos e Campos do Jordão. • <strong>Especialidades:</strong> Venda de motos elétricas, scooters chopper, e-bikes e autopropelidos até 32 km/h (Resolução CONTRAN 996/2023), oficina e manutenção preventiva, diagnóstico técnico, peças e componentes originais, baterias de lítio com BMS (36V, 48V, 60V, 72V), baterias de ciclo profundo, carregadores bivolt e rastreamento veicular.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão flutuante WhatsApp -->
+    <a href="https://wa.me/551234116581" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/30 transition-transform hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+        });
+    </script>
+    <!-- Banner de cookies (LGPD) -->
+    <div id="tt-cookie-banner" class="fixed bottom-0 inset-x-0 z-50 hidden" role="dialog" aria-label="Preferências de cookies">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
+            <div class="bg-brand-navy border border-white/15 rounded-2xl shadow-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <p class="text-sm text-slate-200 leading-relaxed flex-1">
+                    <strong class="text-white">Nós usamos cookies</strong> para entender como você usa nosso site (visitas, cliques e tempo de navegação) e melhorar sua experiência. Não coletamos nome, telefone, e-mail nem o conteúdo das mensagens que você escreve no WhatsApp. Você pode aceitar ou recusar — sua escolha fica salva e pode ser alterada a qualquer momento em “Preferências de cookies” no rodapé.
+                </p>
+                <div class="flex gap-3 shrink-0">
+                    <button id="tt-cookie-refuse" type="button" class="px-5 py-2.5 rounded-full border border-white/25 text-white font-bold text-sm hover:bg-white/10 transition-colors">Recusar</button>
+                    <button id="tt-cookie-accept" type="button" class="px-5 py-2.5 rounded-full bg-brand-cyan text-slate-950 font-extrabold text-sm hover:brightness-110 transition">Aceitar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var KEY = 'tt-cookie-consent';
+            var banner = document.getElementById('tt-cookie-banner');
+            function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+            function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+            function show() { banner.classList.remove('hidden'); }
+            function hide() { banner.classList.add('hidden'); }
+            document.getElementById('tt-cookie-accept').addEventListener('click', function() {
+                set('accepted'); hide();
+                if (typeof ttLoadAnalytics === 'function') ttLoadAnalytics();
+            });
+            document.getElementById('tt-cookie-refuse').addEventListener('click', function() {
+                var wasAccepted = get() === 'accepted';
+                set('refused'); hide();
+                if (wasAccepted) location.reload(); /* para de carregar o rastreamento após a recusa */
+            });
+            document.getElementById('tt-cookie-settings').addEventListener('click', function() { show(); });
+            if (!get()) show();
+        })();
+    </script>
+</body>
+</html>
