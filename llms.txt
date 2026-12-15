@@ -32,3 +32,12 @@
 - [Página principal](https://tetimports1-ship-it.github.io/tetimports/): modelos, vantagens, serviços, lojas, perguntas frequentes e agendamento de test drive.
 - [Modelos](https://tetimports1-ship-it.github.io/tetimports/modelos/): os 7 modelos com ficha técnica.
 - [Blog](https://tetimports1-ship-it.github.io/tetimports/blog/): guias sobre CNH, IPVA, autonomia, bateria e custos.
+
+## Páginas por situação
+
+- [Cansado de andar de ônibus?](https://tetimports1-ship-it.github.io/tetimports/cansado-de-onibus/): Chega de ônibus lotado e atraso em Taubaté: scooter elétrica até 32 km/h, sem CNH e sem IPVA. Test drive gratuito nas 2 lojas da T&T Imports.
+- [Gastando seu salário com gasolina?](https://tetimports1-ship-it.github.io/tetimports/gasolina-cara/): Pare de gastar seu salário com gasolina: scooter elétrica até 32 km/h, sem CNH e sem IPVA, que carrega na tomada de casa. Test drive gratuito em Taubaté.
+- [Banco recusou seu CPF?](https://tetimports1-ship-it.github.io/tetimports/cpf-recusado/): Banco recusou seu CPF? Na T&T Imports o financiamento é da própria loja: entrada de 35% + 12 boletos, sem depender de banco. Test drive gratuito em Taubaté.
+- [Prometeram 60x e não aprovaram?](https://tetimports1-ship-it.github.io/tetimports/promessa-60x/): Prometeram entrada pequena e 60 parcelas e o banco recusou? Na T&T Imports a conta é mostrada de verdade: financiamento próprio, test drive e assistência em Taubaté.
+- [Sem CNH, sem depender de ninguém](https://tetimports1-ship-it.github.io/tetimports/sem-cnh/): Sem CNH e sem depender de ninguém: scooter elétrica até 32 km/h, sem placa e sem IPVA em Taubaté. Test drive gratuito nas 2 lojas da T&T Imports.
+- [Comprou em outro lugar e quebrou?](https://tetimports1-ship-it.github.io/tetimports/quebrou/): Comprou scooter elétrica em outro lugar e quebrou? A T&T Imports faz assistência e tem peças em Taubaté, mesmo para scooters compradas em outra loja.
