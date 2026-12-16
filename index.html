@@ -83,7 +83,24 @@ h1,h2,h3,p,figcaption,summary{overflow-wrap:break-word}
 .mega .a{font-size:clamp(72px,24vw,110px)}.mega .b{font-size:clamp(40px,13vw,64px)}
 .btn{max-width:100%;text-align:center;justify-content:center}
 }
-</style><head>
+
+/* Anti-débordement racine + bouton son */
+html,body{width:100%;overflow-x:clip;position:relative}
+body>*{max-width:100vw}
+h1{font-size:clamp(38px,11vw,104px);overflow-wrap:anywhere}
+h2{font-size:clamp(30px,8.5vw,78px);overflow-wrap:anywhere}
+.btn,.badge,.pains a{max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere}
+.btn{font-size:clamp(14px,4vw,17px);padding:14px 22px}
+.struck div{font-size:clamp(26px,8vw,82px);overflow-wrap:anywhere}
+.mega .a{font-size:clamp(64px,22vw,240px)}.mega .b{font-size:clamp(38px,12vw,150px)}
+iframe{display:block;width:100%}
+.sticky{width:100%;max-width:100vw}
+.hero-media{isolation:isolate;overflow:hidden}
+.hero-media video{pointer-events:none}
+.soundbtn{position:absolute;right:16px;bottom:16px;z-index:50;min-height:60px;min-width:150px;border:3px solid #fff;border-radius:999px;background:#d92323;color:#fff;font:inherit;font-weight:900;font-size:18px;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.55);animation:soundpulse 1.6s ease-in-out infinite}
+@keyframes soundpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(max-width:699px){.top{font-size:11px;gap:8px}.kick{letter-spacing:.08em;overflow-wrap:anywhere}.model h3{font-size:28px;overflow-wrap:anywhere}}
+</style>
     <!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
     <script>
       var TT_GA_ID = 'G-289GHZG5N4';
