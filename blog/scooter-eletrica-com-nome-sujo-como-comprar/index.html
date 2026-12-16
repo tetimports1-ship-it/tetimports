@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
+    <script>
+      var TT_GA_ID = 'G-289GHZG5N4';
+      var TT_CLARITY_ID = 'zrib46iwpa'; /* projeto Clarity "T&T Imports" */
+      window.__ttAnalyticsOn = false;
+      function ttEvent(name, params) {
+        if (window.__ttAnalyticsOn && typeof gtag === 'function') gtag('event', name, params || {});
+      }
+      function ttLoadAnalytics() {
+        if (window.__ttAnalyticsOn) return;
+        window.__ttAnalyticsOn = true;
+        /* GA4 */
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TT_GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', TT_GA_ID);
+        /* Microsoft Clarity */
+        if (TT_CLARITY_ID && TT_CLARITY_ID !== 'CLARITY_PROJECT_ID') {
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,'clarity','script',TT_CLARITY_ID);
+        }
+        ttInitEngagement();
+      }
+      function ttButtonLocation(a) {
+        var sec = a.closest('section[id], footer, header');
+        if (sec && sec.id) return sec.id;
+        if (sec && sec.tagName === 'FOOTER') return 'footer';
+        if (sec && sec.tagName === 'HEADER') return 'header';
+        var cls = (a.className || '').toString();
+        if (cls.indexOf('fixed') !== -1) return 'flutuante';
+        var txt = (a.textContent || '').trim().slice(0, 40);
+        return txt || 'desconhecido';
+      }
+      function ttInitEngagement() {
+        var start = Date.now();
+        /* Tempo na página: 10s, 30s, 60s, 120s, 180s, 300s, 600s */
+        [10, 30, 60, 120, 180, 300, 600].forEach(function(sec) {
+          setTimeout(function() {
+            ttEvent('time_on_page', {threshold_seconds: sec});
+          }, sec * 1000);
+        });
+        /* Tempo final ao sair da página */
+        window.addEventListener('pagehide', function() {
+          ttEvent('time_on_page_final', {seconds: Math.round((Date.now() - start) / 1000), transport_type: 'beacon'});
+        });
+        /* Scroll: 25%, 50%, 75%, 100% */
+        var depths = [25, 50, 75, 100], seen = {};
+        window.addEventListener('scroll', function() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h <= 0) return;
+          var pct = Math.round((window.scrollY / h) * 100);
+          depths.forEach(function(d) {
+            if (pct >= d && !seen[d]) { seen[d] = true; ttEvent('scroll_depth', {percent: d}); }
+          });
+        }, {passive: true});
+        /* Seções vistas */
+        var sections = {inicio: 'hero', modelos: 'modelos', vantagens: 'vantagens', servicos: 'servicos', lojas: 'lojas', faq: 'faq', 'test-drive': 'test-drive', 'black-friday': 'black-friday'};
+        if ('IntersectionObserver' in window) {
+          var viewed = {};
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !viewed[id]) { viewed[id] = true; ttEvent('section_view', {section: sections[id] || id}); }
+            });
+          }, {threshold: 0.3});
+          Object.keys(sections).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+        /* Cliques: WhatsApp, telefone, e-mail, links externos */
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = ttButtonLocation(a);
+          if (href.indexOf('tel:') === 0) {
+            ttEvent('click_call', {link_url: href, button_location: loc});
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+            ttEvent('click_whatsapp', {link_url: href, button_location: loc});
+          } else if (href.indexOf('mailto:') === 0) {
+            ttEvent('click_email', {link_url: href, button_location: loc});
+          } else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+            ttEvent('click_outbound', {link_url: href, button_location: loc});
+          }
+        });
+        /* FAQ aberta, pergunta por pergunta */
+        document.querySelectorAll('#faq details').forEach(function(d) {
+          d.addEventListener('toggle', function() {
+            if (d.open) {
+              var q = (d.querySelector('summary span') || d.querySelector('summary') || {}).textContent || '';
+              ttEvent('faq_open', {question: q.trim().slice(0, 120)});
+            }
+          });
+        });
+      }
+      /* Carrega imediatamente se o consentimento já foi dado antes */
+      try {
+        if (localStorage.getItem('tt-cookie-consent') === 'accepted') ttLoadAnalytics();
+      } catch (e) {}
+    </script>
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1173445655653714');
+      fbq('track', 'PageView');
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+        if (a) fbq('track', 'Contact');
+      });
+    </script>
+    
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scooter elétrica com nome sujo: como comprar sem passar vergonha no banco | Blog T&amp;T Imports Taubaté</title>
+<meta name="description" content="Nome negativado não precisa ser o fim da conversa. Entenda a diferença entre promessa de banco e financiamento direto da loja em Taubaté, com conta clara antes do CPF.">
+<link rel="canonical" href="https://tetimports1-ship-it.github.io/tetimports/blog/scooter-eletrica-com-nome-sujo-como-comprar/">
+<meta property="og:type" content="article"><meta property="og:title" content="Scooter elétrica com nome sujo: como comprar sem passar vergonha no banco"><meta property="og:description" content="Nome negativado não precisa ser o fim da conversa. Entenda a diferença entre promessa de banco e financiamento direto da loja em Taubaté, com conta clara antes do CPF."><meta property="og:image" content="https://tetimports1-ship-it.github.io/tetimports/img/home-07a1f83686.jpg"><meta property="og:url" content="https://tetimports1-ship-it.github.io/tetimports/blog/scooter-eletrica-com-nome-sujo-como-comprar/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Scooter elétrica com nome sujo: como comprar sem passar vergonha no banco", "description": "Nome negativado não precisa ser o fim da conversa. Entenda a diferença entre promessa de banco e financiamento direto da loja em Taubaté, com conta clara antes do CPF.", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "T&T Imports"}, "publisher": {"@type": "Organization", "name": "T&T Imports"}, "mainEntityOfPage": "https://tetimports1-ship-it.github.io/tetimports/blog/scooter-eletrica-com-nome-sujo-como-comprar/", "image": "https://tetimports1-ship-it.github.io/tetimports/img/home-07a1f83686.jpg"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Posso comprar scooter elétrica com nome sujo na T&T Imports?", "acceptedAnswer": {"@type": "Answer", "text": "É possível avaliar pelo financiamento direto da loja, com entrada de 35% e 12 boletos. Não é aprovação garantida: primeiro fazemos a conta com você, antes de pedir CPF, para ver se cabe no seu orçamento."}}, {"@type": "Question", "name": "Preciso de CNH para andar nessa scooter?", "acceptedAnswer": {"@type": "Answer", "text": "As scooters da T&T andam até 32 km/h e, nessa categoria, não exigem CNH, placa nem IPVA. Use capacete e respeite as regras de trânsito."}}, {"@type": "Question", "name": "Onde ficam as lojas?", "acceptedAnswer": {"@type": "Answer", "text": "São duas lojas em Taubaté, SP, com oficina própria na cidade e garantia de 180 dias em motor, bateria e painel e 90 dias em carenagem, conforme contrato."}}]}]}</script>
+<style>html,body{overflow-x:clip;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:#f6efe3;color:#1a1815;line-height:1.65}header,footer{background:#1a1815;color:#f6efe3;padding:16px 20px}header a,footer a{color:#f6efe3;text-decoration:none;font-weight:900}header img{height:44px;background:#f6efe3;border-radius:8px;padding:4px;vertical-align:middle}main{max-width:820px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(32px,7vw,58px);line-height:1.02;text-transform:uppercase;overflow-wrap:anywhere}h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:38px}img.hero{width:100%;max-height:520px;object-fit:cover;border:3px solid #1a1815;box-sizing:border-box}a{color:#c8102e;font-weight:700}.cta{background:#1a1815;color:#f6efe3;padding:28px;margin-top:44px}.cta a{display:inline-block;background:#c8102e;color:#fff;padding:14px 22px;text-decoration:none;max-width:100%;box-sizing:border-box}details{border-top:3px solid #1a1815;padding:14px 0}summary{font-weight:900;cursor:pointer}.kicker{color:#c8102e;font-weight:900;letter-spacing:.1em;text-transform:uppercase}</style>
+</head><body>
+<header><a href="../../"><img src="../../img/logo-tt-imports.png" alt="T&T Imports"> T&amp;T IMPORTS · Taubaté</a> &nbsp; <a href="../">Blog</a> &nbsp; <a href="../../modelos/">Modelos</a></header>
+<main><p class="kicker">Blog T&amp;T Imports · Taubaté</p><h1>Scooter elétrica com nome sujo: como comprar sem passar vergonha no banco</h1>
+<img class="hero" src="../../img/home-07a1f83686.jpg" alt="Clientes e scooters reais da T&T Imports em Taubaté">
+<h2>A cena que ninguém posta no Instagram</h2>
+<p>Você vê o anúncio no celular, à noite, depois do trabalho. Entrada baixinha, parcela que cabe no bolso, aprovação fácil. Você chama no WhatsApp, manda documento, espera. Aí vem a resposta curta: não aprovou. Sem explicação, sem alternativa, sem ninguém do outro lado para olhar nos seus olhos. Você fecha a conversa com aquela sensação conhecida: não é só a scooter que escapou, é a vergonha de ter tentado.</p>
+<p>Se isso já aconteceu com você, preste atenção numa coisa: o problema pode não ser o seu nome. O problema pode ser a promessa que fizeram antes de conhecer a sua realidade. Prometer entrada mínima e dezenas de parcelas sem explicar que a decisão final é de um banco, com critérios que quase ninguém cumpre, não é vender. É atrair clique e deixar a recusa para você carregar sozinho.</p>
+<h2>Nome sujo não é sentença, é uma informação</h2>
+<p>Estar negativado diz uma coisa sobre um momento da sua vida financeira. Não diz se você trabalha, se você paga aluguel em dia, se você precisa da scooter para chegar no serviço ou se você consegue assumir um compromisso mensal com responsabilidade. Banco enxerga score. Uma loja local, que vai te ver de novo na revisão, precisa enxergar a pessoa inteira.</p>
+<p>É por isso que, na T&amp;T Imports, em Taubaté, a conversa começa diferente. Antes de pedir CPF, a gente faz a conta com você. Quanto você consegue de entrada sem desmontar a casa? Quanto cabe por mês sem apertar o mercado, a luz e o aluguel? Se a conta não fecha, a gente fala na hora, com respeito. Se fecha, aí sim a conversa avança. Conta antes do CPF: simples, humano e sem exposição desnecessária.</p>
+<h2>O mecanismo: financiamento direto da loja</h2>
+<p>Em vez de depender só da análise fria de um banco, a T&amp;T trabalha com financiamento direto da própria loja: entrada de 35% e o restante em 12 boletos. Não é mágica e não é aprovação automática para todo mundo. É um caminho real, com regra clara desde o começo, para quem tem renda e compromisso, mesmo que o nome esteja sujo por uma dívida antiga.</p>
+<p>Repare na diferença. Na promessa falsa, você descobre a verdade no fim, depois de mandar documento e criar expectativa. No financiamento direto, você descobre a verdade no começo: entrada, número de boletos e valor mensal ficam na mesa antes de qualquer decisão. Você pode dizer sim, pode dizer não, pode pedir um tempo para juntar a entrada. Ninguém te empurra para uma assinatura que você não entendeu.</p>
+<p>Quem tem nome sujo precisa de previsibilidade, não de ilusão: uma parcela conhecida, num prazo que você enxerga até o fim, vale mais que sessenta meses de promessa que o banco nega em dois minutos. Veja a <a href="../../promessa-60x/">promessa dos 60x</a> e o que fazer com <a href="../../cpf-recusado/">CPF recusado</a>.</p>
+<h2>Sem CNH, sem placa, sem IPVA: menos burocracia no caminho</h2>
+<p>As scooters elétricas da T&amp;T andam até 32 km/h e, dentro dessa categoria, não exigem CNH, placa nem IPVA. Para quem já está cansado de papelada e de portas fechadas, isso muda o tamanho do problema. Você não precisa resolver a habilitação, o emplacamento e o imposto anual antes de resolver o transporte de amanhã de manhã.</p>
+<p>Capacete e respeito às regras continuam valendo. A barreira é só menor: sua energia vai para escolher o modelo certo para o seu trajeto e fazer um test drive com calma. Veja os <a href="../../modelos/">modelos disponíveis</a>.</p>
+<h2>E depois da compra? É aí que a loja aparece de verdade</h2>
+<p>Quem já teve nome sujo sabe o medo de comprar algo e ficar sozinho se der problema. Por isso a T&amp;T tem duas lojas em Taubaté e oficina própria na cidade. A garantia é de 180 dias para motor, bateria e painel digital, e de 90 dias para carenagem e partes estéticas, conforme contrato. Se precisar de ajuda, você não fala com um robô de outro estado: você volta na loja onde comprou.</p>
+<p>É a loja que continua depois da venda: comprar de quem continua na mesma avenida, de porta aberta, quando você precisa de revisão ou de uma explicação sem pressa.</p>
+<h2>Como dar o primeiro passo sem se expor</h2>
+<ul>
+<li>Chame no WhatsApp e diga, sem vergonha, que seu nome está negativado e que você quer entender a conta.</li>
+<li>Peça a simulação do financiamento direto: entrada de 35% e 12 boletos, com valores claros.</li>
+<li>Compare com o que você gasta hoje de ônibus, aplicativo e tempo perdido.</li>
+<li>Agende um test drive numa das duas lojas de Taubaté e sinta a scooter no seu ritmo.</li>
+<li>Só decida depois de ver a conta inteira. Se não couber agora, você sai com um plano, não com uma recusa.</li>
+</ul>
+<p>Você não precisa provar nada para um anúncio. Precisa de transporte digno, de uma conta honesta e de uma loja que te trate como gente. Se o seu nome está sujo, mas a sua vontade de trabalhar e se locomover está limpa, venha conversar. O primeiro passo é um test drive, sem compromisso e sem julgamento.</p>
+<h2>Perguntas frequentes</h2><details><summary>Posso comprar scooter elétrica com nome sujo na T&amp;T Imports?</summary><p>É possível avaliar pelo financiamento direto da loja, com entrada de 35% e 12 boletos. Não é aprovação garantida: primeiro fazemos a conta com você, antes de pedir CPF, para ver se cabe no seu orçamento.</p></details><details><summary>Preciso de CNH para andar nessa scooter?</summary><p>As scooters da T&amp;T andam até 32 km/h e, nessa categoria, não exigem CNH, placa nem IPVA. Use capacete e respeite as regras de trânsito.</p></details><details><summary>Onde ficam as lojas?</summary><p>São duas lojas em Taubaté, SP, com oficina própria na cidade e garantia de 180 dias em motor, bateria e painel e 90 dias em carenagem, conforme contrato.</p></details>
+<div class="cta"><h2>Quer ver de perto, sem compromisso?</h2><p>Agende um test drive em uma das duas lojas em Taubaté. A gente mostra a conta inteira na mesa, sem julgamento e sem promessa falsa. A loja que continua depois da venda.</p><a href="https://wa.me/551234116581?text=Ol%C3%A1!%20Li%20o%20artigo%20no%20site%20e%20quero%20agendar%20um%20test%20drive%20em%20Taubat%C3%A9.">Agendar test drive no WhatsApp</a></div>
+<p><a href="../">← Outros artigos do blog</a> · <a href="../../modelos/">Ver modelos</a> · <a href="../../promessa-60x/">A promessa dos 60x</a></p>
+</main><footer>T&amp;T Imports — Av. Brg. Faria Lima, 688 e Praça Félix Guisard, 63-A, Centro, Taubaté-SP · <a href="https://wa.me/551234116581">(12) 3411-6581</a></footer>
+
+</body></html>

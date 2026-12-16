@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
+    <script>
+      var TT_GA_ID = 'G-289GHZG5N4';
+      var TT_CLARITY_ID = 'zrib46iwpa'; /* projeto Clarity "T&T Imports" */
+      window.__ttAnalyticsOn = false;
+      function ttEvent(name, params) {
+        if (window.__ttAnalyticsOn && typeof gtag === 'function') gtag('event', name, params || {});
+      }
+      function ttLoadAnalytics() {
+        if (window.__ttAnalyticsOn) return;
+        window.__ttAnalyticsOn = true;
+        /* GA4 */
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TT_GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', TT_GA_ID);
+        /* Microsoft Clarity */
+        if (TT_CLARITY_ID && TT_CLARITY_ID !== 'CLARITY_PROJECT_ID') {
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,'clarity','script',TT_CLARITY_ID);
+        }
+        ttInitEngagement();
+      }
+      function ttButtonLocation(a) {
+        var sec = a.closest('section[id], footer, header');
+        if (sec && sec.id) return sec.id;
+        if (sec && sec.tagName === 'FOOTER') return 'footer';
+        if (sec && sec.tagName === 'HEADER') return 'header';
+        var cls = (a.className || '').toString();
+        if (cls.indexOf('fixed') !== -1) return 'flutuante';
+        var txt = (a.textContent || '').trim().slice(0, 40);
+        return txt || 'desconhecido';
+      }
+      function ttInitEngagement() {
+        var start = Date.now();
+        /* Tempo na página: 10s, 30s, 60s, 120s, 180s, 300s, 600s */
+        [10, 30, 60, 120, 180, 300, 600].forEach(function(sec) {
+          setTimeout(function() {
+            ttEvent('time_on_page', {threshold_seconds: sec});
+          }, sec * 1000);
+        });
+        /* Tempo final ao sair da página */
+        window.addEventListener('pagehide', function() {
+          ttEvent('time_on_page_final', {seconds: Math.round((Date.now() - start) / 1000), transport_type: 'beacon'});
+        });
+        /* Scroll: 25%, 50%, 75%, 100% */
+        var depths = [25, 50, 75, 100], seen = {};
+        window.addEventListener('scroll', function() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h <= 0) return;
+          var pct = Math.round((window.scrollY / h) * 100);
+          depths.forEach(function(d) {
+            if (pct >= d && !seen[d]) { seen[d] = true; ttEvent('scroll_depth', {percent: d}); }
+          });
+        }, {passive: true});
+        /* Seções vistas */
+        var sections = {inicio: 'hero', modelos: 'modelos', vantagens: 'vantagens', servicos: 'servicos', lojas: 'lojas', faq: 'faq', 'test-drive': 'test-drive', 'black-friday': 'black-friday'};
+        if ('IntersectionObserver' in window) {
+          var viewed = {};
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !viewed[id]) { viewed[id] = true; ttEvent('section_view', {section: sections[id] || id}); }
+            });
+          }, {threshold: 0.3});
+          Object.keys(sections).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+        /* Cliques: WhatsApp, telefone, e-mail, links externos */
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = ttButtonLocation(a);
+          if (href.indexOf('tel:') === 0) {
+            ttEvent('click_call', {link_url: href, button_location: loc});
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+            ttEvent('click_whatsapp', {link_url: href, button_location: loc});
+          } else if (href.indexOf('mailto:') === 0) {
+            ttEvent('click_email', {link_url: href, button_location: loc});
+          } else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+            ttEvent('click_outbound', {link_url: href, button_location: loc});
+          }
+        });
+        /* FAQ aberta, pergunta por pergunta */
+        document.querySelectorAll('#faq details').forEach(function(d) {
+          d.addEventListener('toggle', function() {
+            if (d.open) {
+              var q = (d.querySelector('summary span') || d.querySelector('summary') || {}).textContent || '';
+              ttEvent('faq_open', {question: q.trim().slice(0, 120)});
+            }
+          });
+        });
+      }
+      /* Carrega imediatamente se o consentimento já foi dado antes */
+      try {
+        if (localStorage.getItem('tt-cookie-consent') === 'accepted') ttLoadAnalytics();
+      } catch (e) {}
+    </script>
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1173445655653714');
+      fbq('track', 'PageView');
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+        if (a) fbq('track', 'Contact');
+      });
+    </script>
+    
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scooter elétrica ou ônibus: qual sai mais barato no fim do mês? | Blog T&amp;T Imports Taubaté</title>
+<meta name="description" content="Compare ônibus e scooter elétrica com conta honesta: passagem, aplicativo, tempo perdido, entrada e boletos. Exemplo ilustrativo e test drive em Taubaté, sem promessa falsa.">
+<link rel="canonical" href="https://tetimports1-ship-it.github.io/tetimports/blog/scooter-eletrica-ou-onibus-qual-mais-barato/">
+<meta property="og:type" content="article"><meta property="og:title" content="Scooter elétrica ou ônibus: qual sai mais barato no fim do mês?"><meta property="og:description" content="Compare ônibus e scooter elétrica com conta honesta: passagem, aplicativo, tempo perdido, entrada e boletos. Exemplo ilustrativo e test drive em Taubaté, sem promessa falsa."><meta property="og:image" content="https://tetimports1-ship-it.github.io/tetimports/img/home-3fe78214cf.jpg"><meta property="og:url" content="https://tetimports1-ship-it.github.io/tetimports/blog/scooter-eletrica-ou-onibus-qual-mais-barato/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Scooter elétrica ou ônibus: qual sai mais barato no fim do mês?", "description": "Compare ônibus e scooter elétrica com conta honesta: passagem, aplicativo, tempo perdido, entrada e boletos. Exemplo ilustrativo e test drive em Taubaté, sem promessa falsa.", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "T&T Imports"}, "publisher": {"@type": "Organization", "name": "T&T Imports"}, "mainEntityOfPage": "https://tetimports1-ship-it.github.io/tetimports/blog/scooter-eletrica-ou-onibus-qual-mais-barato/", "image": "https://tetimports1-ship-it.github.io/tetimports/img/home-3fe78214cf.jpg"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Scooter elétrica é sempre mais barata que ônibus?", "acceptedAnswer": {"@type": "Answer", "text": "Nem sempre. Depende do seu gasto com passagem e aplicativo, do trajeto e do orçamento. Por isso fazemos a conta com os seus números, antes do CPF, sem promessa milagrosa."}}, {"@type": "Question", "name": "Como funciona o pagamento na T&T?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo financiamento direto da loja, com entrada de 35% e 12 boletos, conforme contrato. Também conversamos sobre outras formas de pagamento na loja."}}, {"@type": "Question", "name": "Preciso de CNH para usar a scooter?", "acceptedAnswer": {"@type": "Answer", "text": "As scooters da T&T andam até 32 km/h e, nessa categoria, não exigem CNH, placa nem IPVA. Use capacete e respeite as regras de trânsito."}}]}]}</script>
+<style>html,body{overflow-x:clip;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:#f6efe3;color:#1a1815;line-height:1.65}header,footer{background:#1a1815;color:#f6efe3;padding:16px 20px}header a,footer a{color:#f6efe3;text-decoration:none;font-weight:900}header img{height:44px;background:#f6efe3;border-radius:8px;padding:4px;vertical-align:middle}main{max-width:820px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(32px,7vw,58px);line-height:1.02;text-transform:uppercase;overflow-wrap:anywhere}h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:38px}img.hero{width:100%;max-height:520px;object-fit:cover;border:3px solid #1a1815;box-sizing:border-box}a{color:#c8102e;font-weight:700}.cta{background:#1a1815;color:#f6efe3;padding:28px;margin-top:44px}.cta a{display:inline-block;background:#c8102e;color:#fff;padding:14px 22px;text-decoration:none;max-width:100%;box-sizing:border-box}details{border-top:3px solid #1a1815;padding:14px 0}summary{font-weight:900;cursor:pointer}.kicker{color:#c8102e;font-weight:900;letter-spacing:.1em;text-transform:uppercase}</style>
+</head><body>
+<header><a href="../../"><img src="../../img/logo-tt-imports.png" alt="T&T Imports"> T&amp;T IMPORTS · Taubaté</a> &nbsp; <a href="../">Blog</a> &nbsp; <a href="../../modelos/">Modelos</a></header>
+<main><p class="kicker">Blog T&amp;T Imports · Taubaté</p><h1>Scooter elétrica ou ônibus: qual sai mais barato no fim do mês?</h1>
+<img class="hero" src="../../img/home-3fe78214cf.jpg" alt="Clientes e scooters reais da T&T Imports em Taubaté">
+<h2>A conta que quase ninguém faz inteira</h2>
+<p>Quando alguém pergunta se scooter elétrica sai mais barata que ônibus, a resposta honesta começa com outra pergunta: mais barata contando o quê? Só a passagem? Ou também o aplicativo nos dias de atraso, a hora perdida no ponto, o lanche comprado correndo, o desconto por chegar tarde e o cansaço que você carrega para dentro de casa? Ônibus parece barato porque parte da conta é paga com tempo, e tempo não vem no extrato.</p>
+<p>Do outro lado, scooter também não é grátis. Tem entrada, tem boleto se financiar, tem capacete, tem manutenção. Quem promete economia milagrosa sem mostrar a conta inteira está fazendo o mesmo jogo da promessa falsa de financiamento: mostra a parte bonita e esconde o resto. Aqui, vamos fazer diferente: conta aberta, exemplo rotulado como exemplo e decisão sua.</p>
+<h2>Um exemplo ilustrativo, para você adaptar</h2>
+<p>Exemplo apenas ilustrativo, com valores hipotéticos que você deve trocar pelos seus: suponha que uma pessoa gaste, somando passagem de ida e volta em dias de trabalho, um valor mensal imaginário de algumas centenas de reais, e ainda pague aplicativo algumas vezes por mês quando o ônibus atrasa. Some também, como exercício, as horas mensais de espera. Esse total, dinheiro mais tempo, é o custo real do ônibus para essa pessoa imaginária.</p>
+<p>Agora imagine a mesma pessoa com scooter elétrica. Ela carrega na tomada de casa, não paga passagem nem aplicativo para o trajeto de trabalho e sai na hora que precisa. Se comprar pelo financiamento direto da T&amp;T Imports, paga entrada de 35% e 12 boletos, conforme contrato, e depois desse período o custo mensal cai para energia e manutenção preventiva. O exemplo não prova que serve para todo mundo. Ele mostra onde olhar: seu gasto atual, seu trajeto e seu orçamento.</p>
+<p>Se a sua passagem é paga pela empresa, se o seu trajeto é muito longo ou se você usa ônibus poucas vezes por semana, a conta pode apontar outro caminho, e tudo bem. Loja séria não força venda que não fecha. Mas se você paga passagem do próprio bolso, perde tempo todo dia e ainda completa com aplicativo, a scooter merece entrar na comparação com números seus, não com slogan.</p>
+<h2>Tempo também é dinheiro, e dignidade também conta</h2>
+<p>Existe uma economia que não aparece na calculadora: sair de casa mais tarde, chegar no horário sem correr, voltar direto para casa, resolver um compromisso no almoço, buscar um filho, passar no mercado. Com scooter de até 32 km/h, sem exigência de CNH, placa ou IPVA nessa categoria, o trajeto urbano fica sob o seu comando. Você troca espera por autonomia.</p>
+<p>Isso não é luxo. Para quem trabalha em horário rígido, pontualidade protege o emprego. Para quem faz bico, chegar rápido pode significar aceitar mais um serviço. Para quem estuda à noite, voltar sem depender do último ônibus é segurança. Se esse é o seu caso, veja a página para quem está <a href="../../cansado-de-onibus/">cansado de ônibus</a> e compare os <a href="../../modelos/">modelos</a> pelo seu uso real.</p>
+<h2>Onde a promessa falsa entra nessa comparação</h2>
+<p>Cuidado com anúncio que compara ônibus com parcela de scooter sem dizer que a parcela depende de aprovação bancária difícil. Aí a economia é imaginária, porque a scooter nunca chega. O inimigo aqui não é o ônibus, que cumpre um papel na cidade, nem você, que faz o que pode. O inimigo é a promessa incompleta que te faz perder tempo, mandar documento e voltar para o ponto com vergonha.</p>
+<p>Na T&amp;T, a conta vem antes do CPF. Você vê entrada de 35%, 12 boletos e condições do contrato antes de decidir. Se o banco já recusou seu nome, ainda existe conversa pelo financiamento direto da loja, sem garantia automática, mas com regra clara. Leia também sobre <a href="../../cpf-recusado/">CPF recusado</a> e sobre a <a href="../../promessa-60x/">promessa dos 60x</a> para reconhecer o truque de longe.</p>
+<h2>E se a scooter der problema? A conta da assistência</h2>
+<p>Comparar preço sem comparar suporte é meia conta. A T&amp;T tem duas lojas em Taubaté e oficina própria, com garantia de 180 dias para motor, bateria e painel digital e 90 dias para carenagem e estética, conforme contrato. Se precisar de ajuste, você resolve na cidade, sem ficar dias sem transporte esperando envio para longe.</p>
+<p>Ônibus quebrado, você espera outro. Scooter sem assistência, você fica a pé. Por isso a loja que continua depois da venda faz parte da economia: menos dia parado, menos aplicativo emergencial, menos risco de faltar no trabalho. Barato de verdade é o que funciona todo dia, não o que só é bonito no anúncio.</p>
+<h2>Faça a sua conta em dez minutos</h2>
+<ul>
+<li>Some passagem, aplicativo e outros gastos de transporte do último mês.</li>
+<li>Anote quantas horas você perdeu esperando ou em trajeto lento.</li>
+<li>Chame a T&amp;T no WhatsApp e peça a simulação completa, sem compromisso.</li>
+<li>Compare mês a mês durante os 12 boletos e depois deles.</li>
+<li>Agende um test drive em Taubaté e sinta o trajeto com a scooter.</li>
+</ul>
+<p>No fim, a pergunta não é só qual sai mais barato. É qual devolve seu tempo, protege seu trabalho e cabe no seu bolso sem ilusão. Traga sua conta para a conversa: a gente coloca os números na mesa e você decide, com calma e sem pressão.</p>
+<h2>Perguntas frequentes</h2><details><summary>Scooter elétrica é sempre mais barata que ônibus?</summary><p>Nem sempre. Depende do seu gasto com passagem e aplicativo, do trajeto e do orçamento. Por isso fazemos a conta com os seus números, antes do CPF, sem promessa milagrosa.</p></details><details><summary>Como funciona o pagamento na T&amp;T?</summary><p>Pelo financiamento direto da loja, com entrada de 35% e 12 boletos, conforme contrato. Também conversamos sobre outras formas de pagamento na loja.</p></details><details><summary>Preciso de CNH para usar a scooter?</summary><p>As scooters da T&amp;T andam até 32 km/h e, nessa categoria, não exigem CNH, placa nem IPVA. Use capacete e respeite as regras de trânsito.</p></details>
+<div class="cta"><h2>Quer ver de perto, sem compromisso?</h2><p>Agende um test drive em uma das duas lojas em Taubaté. A gente mostra a conta inteira na mesa, sem julgamento e sem promessa falsa. A loja que continua depois da venda.</p><a href="https://wa.me/551234116581?text=Ol%C3%A1!%20Li%20o%20artigo%20no%20site%20e%20quero%20agendar%20um%20test%20drive%20em%20Taubat%C3%A9.">Agendar test drive no WhatsApp</a></div>
+<p><a href="../">← Outros artigos do blog</a> · <a href="../../modelos/">Ver modelos</a> · <a href="../../promessa-60x/">A promessa dos 60x</a></p>
+</main><footer>T&amp;T Imports — Av. Brg. Faria Lima, 688 e Praça Félix Guisard, 63-A, Centro, Taubaté-SP · <a href="https://wa.me/551234116581">(12) 3411-6581</a></footer>
+
+</body></html>
