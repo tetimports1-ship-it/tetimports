@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
+    <script>
+      var TT_GA_ID = 'G-289GHZG5N4';
+      var TT_CLARITY_ID = 'zrib46iwpa'; /* projeto Clarity "T&T Imports" */
+      window.__ttAnalyticsOn = false;
+      function ttEvent(name, params) {
+        if (window.__ttAnalyticsOn && typeof gtag === 'function') gtag('event', name, params || {});
+      }
+      function ttLoadAnalytics() {
+        if (window.__ttAnalyticsOn) return;
+        window.__ttAnalyticsOn = true;
+        /* GA4 */
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TT_GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', TT_GA_ID);
+        /* Microsoft Clarity */
+        if (TT_CLARITY_ID && TT_CLARITY_ID !== 'CLARITY_PROJECT_ID') {
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,'clarity','script',TT_CLARITY_ID);
+        }
+        ttInitEngagement();
+      }
+      function ttButtonLocation(a) {
+        var sec = a.closest('section[id], footer, header');
+        if (sec && sec.id) return sec.id;
+        if (sec && sec.tagName === 'FOOTER') return 'footer';
+        if (sec && sec.tagName === 'HEADER') return 'header';
+        var cls = (a.className || '').toString();
+        if (cls.indexOf('fixed') !== -1) return 'flutuante';
+        var txt = (a.textContent || '').trim().slice(0, 40);
+        return txt || 'desconhecido';
+      }
+      function ttInitEngagement() {
+        var start = Date.now();
+        /* Tempo na página: 10s, 30s, 60s, 120s, 180s, 300s, 600s */
+        [10, 30, 60, 120, 180, 300, 600].forEach(function(sec) {
+          setTimeout(function() {
+            ttEvent('time_on_page', {threshold_seconds: sec});
+          }, sec * 1000);
+        });
+        /* Tempo final ao sair da página */
+        window.addEventListener('pagehide', function() {
+          ttEvent('time_on_page_final', {seconds: Math.round((Date.now() - start) / 1000), transport_type: 'beacon'});
+        });
+        /* Scroll: 25%, 50%, 75%, 100% */
+        var depths = [25, 50, 75, 100], seen = {};
+        window.addEventListener('scroll', function() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h <= 0) return;
+          var pct = Math.round((window.scrollY / h) * 100);
+          depths.forEach(function(d) {
+            if (pct >= d && !seen[d]) { seen[d] = true; ttEvent('scroll_depth', {percent: d}); }
+          });
+        }, {passive: true});
+        /* Seções vistas */
+        var sections = {inicio: 'hero', modelos: 'modelos', vantagens: 'vantagens', servicos: 'servicos', lojas: 'lojas', faq: 'faq', 'test-drive': 'test-drive', 'black-friday': 'black-friday'};
+        if ('IntersectionObserver' in window) {
+          var viewed = {};
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !viewed[id]) { viewed[id] = true; ttEvent('section_view', {section: sections[id] || id}); }
+            });
+          }, {threshold: 0.3});
+          Object.keys(sections).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+        /* Cliques: WhatsApp, telefone, e-mail, links externos */
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = ttButtonLocation(a);
+          if (href.indexOf('tel:') === 0) {
+            ttEvent('click_call', {link_url: href, button_location: loc});
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+            ttEvent('click_whatsapp', {link_url: href, button_location: loc});
+          } else if (href.indexOf('mailto:') === 0) {
+            ttEvent('click_email', {link_url: href, button_location: loc});
+          } else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+            ttEvent('click_outbound', {link_url: href, button_location: loc});
+          }
+        });
+        /* FAQ aberta, pergunta por pergunta */
+        document.querySelectorAll('#faq details').forEach(function(d) {
+          d.addEventListener('toggle', function() {
+            if (d.open) {
+              var q = (d.querySelector('summary span') || d.querySelector('summary') || {}).textContent || '';
+              ttEvent('faq_open', {question: q.trim().slice(0, 120)});
+            }
+          });
+        });
+      }
+      /* Carrega imediatamente se o consentimento já foi dado antes */
+      try {
+        if (localStorage.getItem('tt-cookie-consent') === 'accepted') ttLoadAnalytics();
+      } catch (e) {}
+    </script>
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1173445655653714');
+      fbq('track', 'PageView');
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+        if (a) fbq('track', 'Contact');
+      });
+    </script>
+    
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consignado CLT para scooter elétrica: como funciona | T&T</title>
+<meta name="description" content="Crédito do Trabalhador explicado sem letra miúda: margem de 35%, pedido pela Carteira de Trabalho Digital, FGTS como garantia opcional e juros de até 1,99% ao mês com garantia.">
+<link rel="canonical" href="https://tetimports.com.br/blog/consignado-clt-scooter-eletrica-como-usar/">
+<meta property="og:type" content="article"><meta property="og:title" content="Consignado CLT para comprar scooter elétrica: como funciona e quando vale a pena"><meta property="og:description" content="Crédito do Trabalhador explicado sem letra miúda: margem de 35%, pedido pela Carteira de Trabalho Digital, FGTS como garantia opcional e juros de até 1,99% ao mês com garantia."><meta property="og:image" content="https://tetimports.com.br/img/cliente-entrega-3.jpg"><meta property="og:url" content="https://tetimports.com.br/blog/consignado-clt-scooter-eletrica-como-usar/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Consignado CLT para comprar scooter elétrica: como funciona e quando vale a pena", "description": "Crédito do Trabalhador explicado sem letra miúda: margem de 35%, pedido pela Carteira de Trabalho Digital, FGTS como garantia opcional e juros de até 1,99% ao mês com garantia.", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "T&T Imports"}, "publisher": {"@type": "Organization", "name": "T&T Imports"}, "mainEntityOfPage": "https://tetimports.com.br/blog/consignado-clt-scooter-eletrica-como-usar/", "image": "https://tetimports.com.br/img/cliente-entrega-3.jpg"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quem pode pedir o consignado CLT?", "acceptedAnswer": {"@type": "Answer", "text": "Quem tem vínculo formal de trabalho, incluindo empregados domésticos, rurais e de MEI. O pedido é feito pela Carteira de Trabalho Digital, com conta gov.br, ou pelos canais dos bancos habilitados."}}, {"@type": "Question", "name": "Qual é a margem do consignado CLT?", "acceptedAnswer": {"@type": "Answer", "text": "A parcela pode comprometer até 35% da remuneração disponível, ou seja, o salário depois dos descontos obrigatórios, sem contar rendas variáveis como hora extra."}}, {"@type": "Question", "name": "É obrigatório usar o FGTS como garantia?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O uso é facultativo: você pode oferecer até 10% do saldo do FGTS e até 100% da multa rescisória. Com garantia, os juros ficam limitados a 1,99% ao mês."}}, {"@type": "Question", "name": "A T&T Imports faz o consignado CLT?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O consignado é um empréstimo de banco, contratado por você. Na T&T, mostramos a conta da scooter e também o financiamento direto da loja, para você comparar com calma antes de decidir."}}]}]}</script>
+<style>html,body{overflow-x:clip;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:#f6efe3;color:#1a1815;line-height:1.65}header,footer{background:#1a1815;color:#f6efe3;padding:16px 20px}header a,footer a{color:#f6efe3;text-decoration:none;font-weight:900}header img{height:44px;background:#f6efe3;border-radius:8px;padding:4px;vertical-align:middle}main{max-width:820px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(32px,7vw,58px);line-height:1.02;text-transform:uppercase;overflow-wrap:anywhere}h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:38px}img.hero{width:100%;max-height:520px;object-fit:cover;border:3px solid #1a1815;box-sizing:border-box}a{color:#c8102e;font-weight:700}.cta{background:#1a1815;color:#f6efe3;padding:28px;margin-top:44px}.cta a{display:inline-block;background:#c8102e;color:#fff;padding:14px 22px;text-decoration:none;max-width:100%;box-sizing:border-box}details{border-top:3px solid #1a1815;padding:14px 0}summary{font-weight:900;cursor:pointer}.kicker{color:#c8102e;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.aviso{border-left:6px solid #c8102e;background:#fff8ec;padding:16px 20px}</style>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://tetimports.com.br/img/logo-tt-imports.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tetimports.com.br/img/cliente-entrega-1.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://tetimports.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tetimports.com.br/blog/"}, {"@type": "ListItem", "position": 3, "name": "Consignado CLT para scooter elétrica", "item": "https://tetimports.com.br/blog/consignado-clt-scooter-eletrica-como-usar/"}]}</script></head><body>
+<header><a href="../../"><img loading="lazy" decoding="async" width="720" height="229" src="../../img/logo-tt-imports.png" alt="T&T Imports"> T&amp;T IMPORTS · Taubaté</a> &nbsp; <a href="../">Blog</a> &nbsp; <a href="../../modelos/">Modelos</a></header>
+<main><p class="kicker">Blog T&amp;T Imports · Taubaté</p><h1>Consignado CLT para comprar scooter elétrica: como funciona e quando vale a pena</h1>
+<img loading="lazy" decoding="async" width="1200" height="900" class="hero" src="../../img/cliente-entrega-3.jpg" alt="Cliente real da T&T Imports em Taubaté com sua scooter elétrica pronta para o trabalho">
+<p>Você trabalha com carteira assinada, está cansado de depender de ônibus ou de gastar com gasolina, e ouviu falar que agora dá para pegar um empréstimo descontado direto do salário. A pergunta é honesta: o consignado CLT ajuda a comprar uma scooter elétrica ou vira só mais uma parcela pesando no fim do mês? A resposta curta é: pode ajudar, desde que você entenda a regra antes de assinar. Vamos explicar sem letra miúda.</p>
+<h2>O que é o consignado CLT, o Crédito do Trabalhador</h2>
+<p>O consignado CLT é o nome popular do Crédito do Trabalhador, programa reorganizado pela Lei nº 15.179, de 2025. É um empréstimo pessoal para quem tem vínculo formal de emprego, incluindo empregados domésticos, rurais e quem trabalha para MEI. A diferença para o empréstimo comum é o desconto: a parcela sai direto da folha de pagamento, registrada pelo eSocial, antes de o salário cair na sua conta.</p>
+<p>Como o banco tem essa garantia de recebimento todo mês, o risco dele é menor e os juros tendem a ser menores que os do crédito pessoal comum ou do cartão. Mas atenção a uma coisa importante: continua sendo um empréstimo de banco, com juros e contrato. Não é benefício, não é dinheiro do governo e não é a loja que aprova. Quem decide é a instituição financeira, analisando seu vínculo, seu salário e sua margem disponível.</p>
+<h2>Como pedir: Carteira de Trabalho Digital</h2>
+<p>O caminho oficial começa no aplicativo da Carteira de Trabalho Digital, entrando com a sua conta gov.br. Lá dentro, você procura o Crédito do Trabalhador, simula o valor que precisa, autoriza a consulta dos seus dados e recebe propostas de bancos habilitados. Aí você compara as ofertas com calma: taxa de juros, número de parcelas e custo total. Também é possível contratar pelos canais eletrônicos dos próprios bancos.</p>
+<p>Um detalhe que muda o jogo: você não depende mais de convênio entre o banco e a sua empresa. A proposta vem para você, no seu celular, e a escolha é sua. Isso significa que vale a pena esperar as propostas chegarem e comparar, em vez de aceitar a primeira oferta que aparecer. A diferença de taxa entre um banco e outro, multiplicada por muitas parcelas, vira dinheiro de verdade.</p>
+<h2>A margem de 35%: o limite que protege (e que aperta)</h2>
+<p>A regra central é a margem consignável: a parcela pode comprometer até 35% da sua remuneração disponível. Remuneração disponível é o salário depois dos descontos obrigatórios, como INSS e imposto de renda, e sem contar rendas variáveis como hora extra. Num exemplo simples e apenas ilustrativo: se a sua remuneração disponível fosse de R$ 3.000, a parcela máxima seria de R$ 1.050. Se você já tiver outro desconto consignado, ele entra nessa conta e sobra menos margem.</p>
+<p>Aqui vai o conselho que quase ninguém dá: margem máxima não é meta. Comprometer 35% do salário por anos deixa pouco fôlego para imprevisto, remédio, escola dos filhos ou um mês mais fraco. Para uma scooter que vai te levar ao trabalho todo dia, o ideal é a parcela caber com folga, não no limite. Se a conta só fecha usando a margem inteira e o prazo mais longo possível, talvez o momento certo seja juntar um pouco mais antes, como explicamos no artigo sobre <a href="../entrada-scooter-eletrica-como-funciona/">como funciona a entrada</a>.</p>
+<h2>FGTS como garantia: opcional, e com teto de juros</h2>
+<p>Você pode, se quiser, oferecer parte do FGTS como garantia do empréstimo: até 10% do saldo da conta vinculada e até 100% da multa rescisória, além de parte das verbas rescisórias nas regras atuais. Repare na palavra-chave: pode. É facultativo, a decisão é só sua, e não é um saque imediato. O dinheiro continua na conta do FGTS, rendendo normalmente.</p>
+<p>Em troca dessa garantia, desde junho de 2026 os juros das operações com garantia ficam limitados a 1,99% ao mês, tanto na Carteira de Trabalho Digital quanto nos canais dos bancos. Sem garantia, não existe esse teto geral, então a taxa pode ser bem maior. É por isso que comparar o CET, o custo efetivo total, importa mais do que olhar só a parcela.</p>
+<p>E se você for demitido? A garantia só pode ser acionada em situações como demissão sem justa causa, para amortizar parte da dívida, dentro dos limites que você autorizou. O restante do saldo continua sendo sua responsabilidade, e a dívida pode ser redirecionada se você entrar em um novo emprego formal. Ou seja: o FGTS ajuda a baratear o crédito, mas não apaga a dívida. Pense nisso antes de oferecer a garantia, principalmente se esse saldo é a sua reserva de emergência.</p>
+<h2>Quando o consignado faz sentido para a scooter</h2>
+<p>Faz sentido quando três coisas se encontram: a parcela cabe no orçamento sem usar a margem toda, o prazo não é tão longo a ponto de os juros comerem a economia do transporte, e a scooter resolve um custo real que você já tem hoje, como ônibus, aplicativo ou gasolina. Quem troca um gasto mensal existente por uma parcela parecida, e no fim fica dono do veículo, fez uma conta inteligente. Veja também nosso guia sobre <a href="../scooter-eletrica-para-ir-ao-trabalho/">scooter elétrica para ir ao trabalho</a>.</p>
+<p>Não faz sentido quando a parcela vira desculpa para pegar valor maior que o necessário, ou quando o prazo é esticado só para a parcela parecer pequena. Parcela pequena por tempo demais é o truque mais velho do mercado, o mesmo que denunciamos na página da <a href="../../promessa-60x/">promessa dos 60x</a>. Olhe sempre o total pago até o fim, não só o valor do mês.</p>
+<h2>E se o banco recusar ou a taxa vier alta?</h2>
+<p>Acontece, e não é vergonha nenhuma. Nome com restrição, margem já comprometida ou vínculo recente podem travar a proposta ou encarecer a taxa. Nesse caso, existem outros caminhos para conversar com calma: o financiamento direto da loja, com entrada de 35% e 12 boletos, sem depender da análise de um banco distante. Explicamos essa diferença no artigo sobre <a href="../scooter-eletrica-com-nome-sujo-como-comprar/">comprar scooter com nome sujo sem passar vergonha no banco</a>. O importante é você comparar as duas contas lado a lado, com números na mesa, antes de entregar documento para qualquer um.</p>
+<div class="aviso"><p><strong>Resumo honesto:</strong> consignado CLT é ferramenta, não milagre. Margem de até 35%, pedido pela Carteira de Trabalho Digital, FGTS como garantia opcional com juros de até 1,99% ao mês. Se a parcela couber com folga e o custo total fizer sentido, pode ser o caminho. Se apertar, espere, junte entrada e compare de novo. Para conferir as regras oficiais, veja as <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/credito-do-trabalhador/perguntas-frequentes">perguntas frequentes do Ministério do Trabalho e Emprego</a>.</p></div>
+<p>Na T&amp;T Imports, em Taubaté, a gente não vende empréstimo. A gente vende scooter com oficina própria, garantia de 180 dias para motor, bateria e painel digital e 90 dias para carenagem e estética, conforme contrato, e continua do seu lado depois da venda. Traga a proposta do banco, se tiver, e a gente faz a conta junto, sem julgamento. Conheça os <a href="../../modelos/">modelos</a> pensando no seu trajeto de trabalho, não só na parcela.</p>
+<h2>Perguntas frequentes</h2>
+<details><summary>Quem pode pedir o consignado CLT?</summary><p>Quem tem vínculo formal de trabalho, incluindo empregados domésticos, rurais e de MEI. O pedido é feito pela Carteira de Trabalho Digital, com conta gov.br, ou pelos canais dos bancos habilitados.</p></details><details><summary>Qual é a margem do consignado CLT?</summary><p>A parcela pode comprometer até 35% da remuneração disponível, ou seja, o salário depois dos descontos obrigatórios, sem contar rendas variáveis como hora extra.</p></details><details><summary>É obrigatório usar o FGTS como garantia?</summary><p>Não. O uso é facultativo: você pode oferecer até 10% do saldo do FGTS e até 100% da multa rescisória. Com garantia, os juros ficam limitados a 1,99% ao mês.</p></details><details><summary>A T&T Imports faz o consignado CLT?</summary><p>Não. O consignado é um empréstimo de banco, contratado por você. Na T&T, mostramos a conta da scooter e também o financiamento direto da loja, para você comparar com calma antes de decidir.</p></details>
+<div class="cta"><h2>Quer fazer a conta com calma?</h2><p>Agende um test drive em uma das duas lojas em Taubaté. A gente mostra as opções na mesa, consignado, entrada e boletos, sem julgamento e sem promessa falsa. A loja que continua depois da venda.</p><a href="https://wa.me/551234116581?text=Ol%C3%A1!%20Li%20o%20artigo%20sobre%20consignado%20CLT%20no%20site%20e%20quero%20fazer%20a%20conta%20e%20agendar%20um%20test%20drive%20em%20Taubat%C3%A9.">Fazer a conta no WhatsApp</a></div>
+<p><a href="../">← Outros artigos do blog</a> · <a href="../../modelos/">Ver modelos</a> · <a href="../entrada-scooter-eletrica-como-funciona/">Como funciona a entrada</a></p>
+</main><footer>T&amp;T Imports — Av. Brg. Faria Lima, 688 e Praça Félix Guisard, 63-A, Centro, Taubaté-SP · <a href="https://wa.me/551234116581">(12) 3411-6581</a></footer>
+<section aria-label="Leia também" style="max-width:900px;margin:40px auto;padding:0 20px;font-family:Arial,sans-serif"><h2 style="font-size:26px">Leia também</h2><ul style="line-height:1.6"><li style="margin:8px 0"><a href="../entrada-scooter-eletrica-como-funciona/" style="color:#c8102e;font-weight:700">Entrada de scooter elétrica: como funciona de verdade (sem promessa falsa)</a></li><li style="margin:8px 0"><a href="../scooter-eletrica-com-nome-sujo-como-comprar/" style="color:#c8102e;font-weight:700">Scooter elétrica com nome sujo: como comprar sem passar vergonha no banco</a></li><li style="margin:8px 0"><a href="../scooter-eletrica-para-ir-ao-trabalho/" style="color:#c8102e;font-weight:700">Scooter elétrica para ir ao trabalho: chegue no horário, sem depender do ônibus</a></li></ul><p><a href="../../faq/" style="color:#c8102e;font-weight:700">Perguntas frequentes</a> · <a href="../../financiamento-sem-banco/" style="color:#c8102e;font-weight:700">Financiamento sem banco: conta antes do CPF</a> · <a href="../../modelos/" style="color:#c8102e;font-weight:700">Ver modelos</a></p></section><nav class="tt-seo-nav" aria-label="Links úteis T&T Imports" style="max-width:900px;margin:40px auto;padding:20px;font-family:Arial,sans-serif;font-weight:700;line-height:2"><a href="../../onde-comprar-scooter-eletrica-taubate/">Onde comprar scooter elétrica em Taubaté</a> · <a href="../../modelos/">Modelos</a> · <a href="../../faq/">Perguntas frequentes</a> · <a href="../../financiamento-sem-banco/">Financiamento sem banco</a> · <a href="../../oficina-scooter-eletrica-taubate/">Oficina em Taubaté</a> · <a href="../../lojas/">Lojas</a> · <a href="../../sem-cnh/">Sem CNH</a> · <a href="../../cpf-recusado/">CPF recusado</a> · <a href="../../gasolina-cara/">Gasolina cara</a> · <a href="../../blog/">Blog</a></nav><div id="tt-cookie-banner" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#111;color:#f3ead8;border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.4)" role="dialog" aria-label="Preferências de cookies">
+<p style="margin:0 0 12px">Nós usamos cookies para entender como você usa nosso site e melhorar sua experiência. Você pode aceitar ou recusar.</p>
+<button id="tt-cookie-refuse" type="button" style="padding:10px 18px;border-radius:999px;border:1px solid #f3ead8;background:transparent;color:#f3ead8;font-weight:700">Recusar</button>
+<button id="tt-cookie-accept" type="button" style="padding:10px 18px;border-radius:999px;border:0;background:#d92323;color:#fff;font-weight:800">Aceitar</button></div>
+<script>(function(){var KEY='tt-cookie-consent';var b=document.getElementById('tt-cookie-banner');function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+document.getElementById('tt-cookie-accept').addEventListener('click',function(){set('accepted');b.style.display='none';if(typeof ttLoadAnalytics==='function')ttLoadAnalytics();});
+document.getElementById('tt-cookie-refuse').addEventListener('click',function(){var w=get()==='accepted';set('refused');b.style.display='none';if(w)location.reload();});
+if(!get())b.style.display='block';})();</script>
+<script defer src="../../assets/tracking-max.js?v=2"></script>
+</body></html>
