@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
+    <script>
+      var TT_GA_ID = 'G-289GHZG5N4';
+      var TT_CLARITY_ID = 'zrib46iwpa'; /* projeto Clarity "T&T Imports" */
+      window.__ttAnalyticsOn = false;
+      function ttEvent(name, params) {
+        if (window.__ttAnalyticsOn && typeof gtag === 'function') gtag('event', name, params || {});
+      }
+      function ttLoadAnalytics() {
+        if (window.__ttAnalyticsOn) return;
+        window.__ttAnalyticsOn = true;
+        /* GA4 */
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TT_GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', TT_GA_ID);
+        /* Microsoft Clarity */
+        if (TT_CLARITY_ID && TT_CLARITY_ID !== 'CLARITY_PROJECT_ID') {
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,'clarity','script',TT_CLARITY_ID);
+        }
+        ttInitEngagement();
+      }
+      function ttButtonLocation(a) {
+        var sec = a.closest('section[id], footer, header');
+        if (sec && sec.id) return sec.id;
+        if (sec && sec.tagName === 'FOOTER') return 'footer';
+        if (sec && sec.tagName === 'HEADER') return 'header';
+        var cls = (a.className || '').toString();
+        if (cls.indexOf('fixed') !== -1) return 'flutuante';
+        var txt = (a.textContent || '').trim().slice(0, 40);
+        return txt || 'desconhecido';
+      }
+      function ttInitEngagement() {
+        var start = Date.now();
+        /* Tempo na página: 10s, 30s, 60s, 120s, 180s, 300s, 600s */
+        [10, 30, 60, 120, 180, 300, 600].forEach(function(sec) {
+          setTimeout(function() {
+            ttEvent('time_on_page', {threshold_seconds: sec});
+          }, sec * 1000);
+        });
+        /* Tempo final ao sair da página */
+        window.addEventListener('pagehide', function() {
+          ttEvent('time_on_page_final', {seconds: Math.round((Date.now() - start) / 1000), transport_type: 'beacon'});
+        });
+        /* Scroll: 25%, 50%, 75%, 100% */
+        var depths = [25, 50, 75, 100], seen = {};
+        window.addEventListener('scroll', function() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h <= 0) return;
+          var pct = Math.round((window.scrollY / h) * 100);
+          depths.forEach(function(d) {
+            if (pct >= d && !seen[d]) { seen[d] = true; ttEvent('scroll_depth', {percent: d}); }
+          });
+        }, {passive: true});
+        /* Seções vistas */
+        var sections = {inicio: 'hero', modelos: 'modelos', vantagens: 'vantagens', servicos: 'servicos', lojas: 'lojas', faq: 'faq', 'test-drive': 'test-drive', 'black-friday': 'black-friday'};
+        if ('IntersectionObserver' in window) {
+          var viewed = {};
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !viewed[id]) { viewed[id] = true; ttEvent('section_view', {section: sections[id] || id}); }
+            });
+          }, {threshold: 0.3});
+          Object.keys(sections).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+        /* Cliques: WhatsApp, telefone, e-mail, links externos */
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = ttButtonLocation(a);
+          if (href.indexOf('tel:') === 0) {
+            ttEvent('click_call', {link_url: href, button_location: loc});
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+            ttEvent('click_whatsapp', {link_url: href, button_location: loc});
+          } else if (href.indexOf('mailto:') === 0) {
+            ttEvent('click_email', {link_url: href, button_location: loc});
+          } else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+            ttEvent('click_outbound', {link_url: href, button_location: loc});
+          }
+        });
+        /* FAQ aberta, pergunta por pergunta */
+        document.querySelectorAll('#faq details').forEach(function(d) {
+          d.addEventListener('toggle', function() {
+            if (d.open) {
+              var q = (d.querySelector('summary span') || d.querySelector('summary') || {}).textContent || '';
+              ttEvent('faq_open', {question: q.trim().slice(0, 120)});
+            }
+          });
+        });
+      }
+      /* Carrega imediatamente se o consentimento já foi dado antes */
+      try {
+        if (localStorage.getItem('tt-cookie-consent') === 'accepted') ttLoadAnalytics();
+      } catch (e) {}
+    </script>
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1173445655653714');
+      fbq('track', 'PageView');
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+        if (a) fbq('track', 'Contact');
+      });
+    </script>
+    
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scooter 1000W precisa de CNH e placa? | T&amp;T Imports</title>
+<meta name="description" content="Scooter elétrica de 1000W precisa de CNH e placa? Regra da Resolução CONTRAN 996/2023: potência, 32 km/h, largura e entre-eixos explicados.">
+<link rel="canonical" href="https://tetimports.com.br/blog/scooter-eletrica-1000w-precisa-de-cnh-placa/">
+<link rel="alternate" hreflang="pt-BR" href="https://tetimports.com.br/blog/scooter-eletrica-1000w-precisa-de-cnh-placa/"><link rel="alternate" hreflang="x-default" href="https://tetimports.com.br/blog/scooter-eletrica-1000w-precisa-de-cnh-placa/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="T&amp;T Imports"><meta property="og:title" content="Scooter elétrica de 1000W precisa de CNH e placa?"><meta property="og:description" content="Scooter elétrica de 1000W precisa de CNH e placa? Regra da Resolução CONTRAN 996/2023: potência, 32 km/h, largura e entre-eixos explicados."><meta property="og:image" content="https://tetimports.com.br/img/cliente-entrega-3.jpg"><meta property="og:url" content="https://tetimports.com.br/blog/scooter-eletrica-1000w-precisa-de-cnh-placa/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Scooter elétrica de 1000W precisa de CNH e placa?"><meta name="twitter:description" content="Scooter elétrica de 1000W precisa de CNH e placa? Regra da Resolução CONTRAN 996/2023: potência, 32 km/h, largura e entre-eixos explicados."><meta name="twitter:image" content="https://tetimports.com.br/img/cliente-entrega-3.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://tetimports.com.br/img/logo-tt-imports.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Scooter elétrica de 1000W precisa de CNH e placa?", "description": "Scooter elétrica de 1000W precisa de CNH e placa? Regra da Resolução CONTRAN 996/2023: potência, 32 km/h, largura e entre-eixos explicados.", "inLanguage": "pt-BR", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "T&T Imports", "url": "https://tetimports.com.br/"}, "publisher": {"@type": "Organization", "name": "T&T Imports", "logo": {"@type": "ImageObject", "url": "https://tetimports.com.br/img/logo-tt-imports.png"}}, "image": "https://tetimports.com.br/img/cliente-entrega-3.jpg", "mainEntityOfPage": "https://tetimports.com.br/blog/scooter-eletrica-1000w-precisa-de-cnh-placa/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Scooter de 1000W sempre dispensa CNH?", "acceptedAnswer": {"@type": "Answer", "text": "Não sempre. Além dos 1000W nominais, precisa respeitar 32 km/h de fabricação, 70 cm de largura e 130 cm entre eixos. Fora disso pode ser ciclomotor."}}, {"@type": "Question", "name": "Autopropelido paga IPVA e precisa de placa?", "acceptedAnswer": {"@type": "Answer", "text": "Dentro dos limites da Resolução 996/2023, não exige registro, licenciamento nem placa, e não é tributado como motocicleta."}}, {"@type": "Question", "name": "Posso andar em rodovia com scooter de 32 km/h?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Autopropelido é para vias compatíveis, ciclovias e ciclofaixas quando autorizado localmente, não para rodovia."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://tetimports.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tetimports.com.br/blog/"}, {"@type": "ListItem", "position": 3, "name": "1000W precisa de CNH", "item": "https://tetimports.com.br/blog/scooter-eletrica-1000w-precisa-de-cnh-placa/"}]}]}</script>
+<style>html,body{overflow-x:clip;margin:0}body{font-family:Arial,Helvetica,sans-serif;background:#f6efe3;color:#1a1815;line-height:1.65}header,footer{background:#1a1815;color:#f6efe3;padding:16px 20px}header a,footer a{color:#f6efe3;text-decoration:none;font-weight:900}header img{height:44px;background:#f6efe3;border-radius:8px;padding:4px;vertical-align:middle}main{max-width:820px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(32px,7vw,58px);line-height:1.02;text-transform:uppercase;overflow-wrap:anywhere}h2{font-size:clamp(24px,4vw,34px);line-height:1.1;margin-top:38px}img.hero{width:100%;max-height:520px;object-fit:cover;border:3px solid #1a1815;box-sizing:border-box}a{color:#c8102e;font-weight:700}.cta{background:#1a1815;color:#f6efe3;padding:28px;margin-top:44px}.cta a{display:inline-block;background:#c8102e;color:#fff;padding:14px 22px;text-decoration:none;max-width:100%;box-sizing:border-box}details{border-top:3px solid #1a1815;padding:14px 0}summary{font-weight:900;cursor:pointer}.kicker{color:#c8102e;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.aviso{border-left:6px solid #c8102e;background:#fff8ec;padding:16px 20px}</style></head>
+<body><a class="tt-skip" href="#conteudo">Pular para o conteúdo</a><style>.tt-skip{position:absolute;left:-9999px;top:0;background:#d92323;color:#fff;padding:12px 18px;z-index:200;font-weight:800}.tt-skip:focus{left:12px;top:12px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d92323;outline-offset:3px}</style>
+<header><a href="../../"><img loading="lazy" decoding="async" width="720" height="229" src="../../img/logo-tt-imports.png" alt="Logo da T&amp;T Imports, loja de scooters elétricas em Taubaté"> T&amp;T IMPORTS · Taubaté</a> &nbsp; <a href="../../blog/">Blog</a> &nbsp; <a href="../../modelos/">Modelos</a> &nbsp; <a href="../../faq/">Perguntas frequentes</a></header>
+<main id="conteudo"><p class="kicker">Blog T&amp;T Imports · Taubaté</p><h1>Scooter elétrica de 1000W precisa de CNH e placa?</h1>
+<p>Resposta curta: <strong>1000W sozinho não decide nada</strong>. A lei olha quatro limites juntos. É por isso que duas scooters parecidas no anúncio podem cair em categorias diferentes.</p>
+<h2>A regra da Resolução CONTRAN 996/2023</h2><p>Para ser autopropelido, o veículo precisa cumprir ao mesmo tempo: potência nominal de até 1000W, velocidade máxima de fabricação de até 32 km/h, largura de até 70 cm e distância entre eixos de até 130 cm. Dentro disso, não exige CNH, registro, licenciamento nem placa, e não paga IPVA como moto. Passou de algum limite, pode virar ciclomotor, que exige ACC ou CNH categoria A, placa e capacete.</p>
+<h2>Potência nominal não é potência de pico</h2><p>Anúncio adora número grande. A resolução fala em potência nominal, a da ficha do fabricante. Antes de pagar, peça a ficha técnica e confira velocidade máxima de fabricação, não a velocidade que alguém atingiu numa descida. Quem vende sério mostra o papel. Veja a diferença completa em <a href="../autopropelido-ciclomotor-moto-eletrica-diferenca/">autopropelido, ciclomotor e moto elétrica</a>.</p>
+<h2>Onde pode andar em Taubaté?</h2><p>A regra federal permite, quando o órgão de trânsito local autoriza: áreas de pedestres em baixa velocidade, ciclovias e ciclofaixas e vias com limite de até 40 km/h. Rodovia e via rápida não são lugar de autopropelido de 32 km/h. Regra municipal pode detalhar o uso, então confira a norma vigente da cidade para o seu trajeto. Mais em <a href="../onde-pode-andar-scooter-eletrica/">onde pode andar</a> e na página <a href="../../sem-cnh/">sem CNH</a>.</p>
+<h2>Capacete: lei e bom senso</h2><p>Mesmo quando a categoria não exige habilitação, capacete protege a sua cabeça, não a do vendedor. Na T&T a conversa é direta: compre pelo trajeto real, teste na loja e saia sabendo a categoria do modelo, com garantia por escrito e oficina na cidade.</p>
+<h2>Perguntas frequentes</h2><details><summary>Scooter de 1000W sempre dispensa CNH?</summary><p>Não sempre. Além dos 1000W nominais, precisa respeitar 32 km/h de fabricação, 70 cm de largura e 130 cm entre eixos. Fora disso pode ser ciclomotor.</p></details><details><summary>Autopropelido paga IPVA e precisa de placa?</summary><p>Dentro dos limites da Resolução 996/2023, não exige registro, licenciamento nem placa, e não é tributado como motocicleta.</p></details><details><summary>Posso andar em rodovia com scooter de 32 km/h?</summary><p>Não. Autopropelido é para vias compatíveis, ciclovias e ciclofaixas quando autorizado localmente, não para rodovia.</p></details>
+<div class="cta"><h2>Quer ver de perto em Taubaté?</h2><p>Agende um test drive gratuito em uma das duas lojas. A gente mostra a conta inteira antes de qualquer CPF: Pix, cartão ou financiamento direto da loja, 35% de entrada + 12 boletos, sem julgamento. A loja que continua depois da venda.</p><a href="https://wa.me/551234116581?text=Ol%C3%A1!%20Li%20no%20site%20da%20T%26T%20Imports%20e%20quero%20agendar%20um%20test%20drive%20em%20Taubat%C3%A9.">Agendar test drive no WhatsApp</a></div>
+</main><footer>T&amp;T Imports — Av. Brg. Faria Lima, 688 e Praça Félix Guisard, 63-A, Centro, Taubaté-SP · <a href="https://wa.me/551234116581">(12) 3411-6581</a></footer>
+<nav class="tt-seo-nav" aria-label="Links úteis T&T Imports" style="max-width:900px;margin:40px auto;padding:20px;font-family:Arial,sans-serif;font-weight:700;line-height:2"><a href="../../onde-comprar-scooter-eletrica-taubate/">Onde comprar scooter elétrica em Taubaté</a> · <a href="../../modelos/">Modelos</a> · <a href="../../faq/">Perguntas frequentes</a> · <a href="../../financiamento-sem-banco/">Financiamento sem banco</a> · <a href="../../oficina-scooter-eletrica-taubate/">Oficina em Taubaté</a> · <a href="../../lojas/">Lojas</a> · <a href="../../sem-cnh/">Sem CNH</a> · <a href="../../cpf-recusado/">CPF recusado</a> · <a href="../../gasolina-cara/">Gasolina cara</a> · <a href="../../blog/">Blog</a></nav><div id="tt-cookie-banner" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#111;color:#f3ead8;border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.4)" role="dialog" aria-label="Preferências de cookies">
+<p style="margin:0 0 12px">Nós usamos cookies para entender como você usa nosso site e melhorar sua experiência. Você pode aceitar ou recusar.</p>
+<button id="tt-cookie-refuse" type="button" style="padding:10px 18px;border-radius:999px;border:1px solid #f3ead8;background:transparent;color:#f3ead8;font-weight:700">Recusar</button>
+<button id="tt-cookie-accept" type="button" style="padding:10px 18px;border-radius:999px;border:0;background:#d92323;color:#fff;font-weight:800">Aceitar</button></div>
+<script>(function(){var KEY='tt-cookie-consent';var b=document.getElementById('tt-cookie-banner');function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+document.getElementById('tt-cookie-accept').addEventListener('click',function(){set('accepted');b.style.display='none';if(typeof ttLoadAnalytics==='function')ttLoadAnalytics();});
+document.getElementById('tt-cookie-refuse').addEventListener('click',function(){var w=get()==='accepted';set('refused');b.style.display='none';if(w)location.reload();});
+if(!get())b.style.display='block';})();</script>
+<script defer src="../../assets/tracking-max.js?v=2"></script>
+</body></html>
