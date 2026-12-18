@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alternativas de scooter elétrica em Taubaté | T&T Imports</title>
+<meta name="description" content="Pesquisando Ecoup, Rei do Hoverboard, MotoChefe ou ECO WM? Compare critérios reais em Taubaté: conta antes do CPF, oficina, garantia e test drive na T&T.">
+<link rel="canonical" href="https://tetimports.com.br/alternativas-scooter-eletrica-taubate/"><link rel="alternate" hreflang="pt-BR" href="https://tetimports.com.br/alternativas-scooter-eletrica-taubate/"><link rel="alternate" hreflang="x-default" href="https://tetimports.com.br/alternativas-scooter-eletrica-taubate/">
+<meta property="og:title" content="Alternativas de scooter elétrica em Taubaté | T&T Imports"><meta property="og:type" content="website"><meta property="og:url" content="https://tetimports.com.br/alternativas-scooter-eletrica-taubate/">
+<style>body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4ead6;color:#121110}.wrap{max-width:900px;margin:auto;padding:28px 20px 90px}.kick{font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#d92323}h1{font-size:clamp(36px,7vw,68px);line-height:.98;text-transform:uppercase}.lede{font-size:20px;font-weight:600;line-height:1.55}.card{border:3px solid #121110;border-radius:18px;padding:22px;margin:20px 0;background:#fff8ea}.card h2{text-transform:uppercase;margin-top:0}.cta{display:inline-block;background:#d92323;color:#fff;text-decoration:none;font-weight:900;text-transform:uppercase;border-radius:999px;padding:14px 22px;margin:8px 8px 0 0}a{color:#d92323;font-weight:800}</style>
+<!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
+    <script>
+      var TT_GA_ID = 'G-289GHZG5N4';
+      var TT_CLARITY_ID = 'zrib46iwpa'; /* projeto Clarity "T&T Imports" */
+      window.__ttAnalyticsOn = false;
+      function ttEvent(name, params) {
+        if (window.__ttAnalyticsOn && typeof gtag === 'function') gtag('event', name, params || {});
+      }
+      function ttLoadAnalytics() {
+        if (window.__ttAnalyticsOn) return;
+        window.__ttAnalyticsOn = true;
+        /* GA4 */
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TT_GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', TT_GA_ID);
+        /* Microsoft Clarity */
+        if (TT_CLARITY_ID && TT_CLARITY_ID !== 'CLARITY_PROJECT_ID') {
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,'clarity','script',TT_CLARITY_ID);
+        }
+        ttInitEngagement();
+      }
+      function ttButtonLocation(a) {
+        var sec = a.closest('section[id], footer, header');
+        if (sec && sec.id) return sec.id;
+        if (sec && sec.tagName === 'FOOTER') return 'footer';
+        if (sec && sec.tagName === 'HEADER') return 'header';
+        var cls = (a.className || '').toString();
+        if (cls.indexOf('fixed') !== -1) return 'flutuante';
+        var txt = (a.textContent || '').trim().slice(0, 40);
+        return txt || 'desconhecido';
+      }
+      function ttInitEngagement() {
+        var start = Date.now();
+        /* Tempo na página: 10s, 30s, 60s, 120s, 180s, 300s, 600s */
+        [10, 30, 60, 120, 180, 300, 600].forEach(function(sec) {
+          setTimeout(function() {
+            ttEvent('time_on_page', {threshold_seconds: sec});
+          }, sec * 1000);
+        });
+        /* Tempo final ao sair da página */
+        window.addEventListener('pagehide', function() {
+          ttEvent('time_on_page_final', {seconds: Math.round((Date.now() - start) / 1000), transport_type: 'beacon'});
+        });
+        /* Scroll: 25%, 50%, 75%, 100% */
+        var depths = [25, 50, 75, 100], seen = {};
+        window.addEventListener('scroll', function() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h <= 0) return;
+          var pct = Math.round((window.scrollY / h) * 100);
+          depths.forEach(function(d) {
+            if (pct >= d && !seen[d]) { seen[d] = true; ttEvent('scroll_depth', {percent: d}); }
+          });
+        }, {passive: true});
+        /* Seções vistas */
+        var sections = {inicio: 'hero', modelos: 'modelos', vantagens: 'vantagens', servicos: 'servicos', lojas: 'lojas', faq: 'faq', 'test-drive': 'test-drive', 'black-friday': 'black-friday'};
+        if ('IntersectionObserver' in window) {
+          var viewed = {};
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !viewed[id]) { viewed[id] = true; ttEvent('section_view', {section: sections[id] || id}); }
+            });
+          }, {threshold: 0.3});
+          Object.keys(sections).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+        /* Cliques: WhatsApp, telefone, e-mail, links externos */
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = ttButtonLocation(a);
+          if (href.indexOf('tel:') === 0) {
+            ttEvent('click_call', {link_url: href, button_location: loc});
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+            ttEvent('click_whatsapp', {link_url: href, button_location: loc});
+          } else if (href.indexOf('mailto:') === 0) {
+            ttEvent('click_email', {link_url: href, button_location: loc});
+          } else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+            ttEvent('click_outbound', {link_url: href, button_location: loc});
+          }
+        });
+        /* FAQ aberta, pergunta por pergunta */
+        document.querySelectorAll('#faq details').forEach(function(d) {
+          d.addEventListener('toggle', function() {
+            if (d.open) {
+              var q = (d.querySelector('summary span') || d.querySelector('summary') || {}).textContent || '';
+              ttEvent('faq_open', {question: q.trim().slice(0, 120)});
+            }
+          });
+        });
+      }
+      /* Carrega imediatamente se o consentimento já foi dado antes */
+      try {
+        if (localStorage.getItem('tt-cookie-consent') === 'accepted') ttLoadAnalytics();
+      } catch (e) {}
+    </script>
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1173445655653714');
+      fbq('track', 'PageView');
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+        if (a) fbq('track', 'Contact');
+      });
+    </script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://tetimports.com.br/img/logo-tt-imports.png"><meta property="og:image" content="https://tetimports.com.br/img/cliente-entrega-1.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tetimports.com.br/img/cliente-entrega-1.jpg"><style>.tt-skip{position:absolute;left:-9999px;top:0;background:#d92323;color:#fff;padding:12px 18px;z-index:200;font-weight:800}.tt-skip:focus{left:12px;top:12px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d92323;outline-offset:3px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://tetimports.com.br/alternativas-scooter-eletrica-taubate/#webpage", "url": "https://tetimports.com.br/alternativas-scooter-eletrica-taubate/", "name": "Alternativas de scooter elétrica em Taubaté: como escolher a loja", "description": "Pesquisando Ecoup, Rei do Hoverboard, MotoChefe ou ECO WM? Compare critérios reais em Taubaté: conta antes do CPF, oficina, garantia e test drive na T&T.", "inLanguage": "pt-BR", "isPartOf": {"@type": "WebSite", "name": "T&T Imports", "url": "https://tetimports.com.br/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://tetimports.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Alternativas em Taubaté", "item": "https://tetimports.com.br/alternativas-scooter-eletrica-taubate/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A T&T Imports é a Ecoup, o Rei do Hoverboard, a MotoChefe ou a ECO WM?", "acceptedAnswer": {"@type": "Answer", "text": "Não. São lojas e marcas diferentes. Esta página é informativa, da T&T Imports, para ajudar você a comparar critérios antes de comprar em Taubaté."}}, {"@type": "Question", "name": "Como comparar lojas de scooter elétrica em Taubaté sem cair em promessa?", "acceptedAnswer": {"@type": "Answer", "text": "Peça a conta inteira por escrito antes de passar o CPF: entrada, valor de cada parcela, total e condições de aprovação. Pergunte também onde fica a oficina, o que a garantia cobre por escrito e se há peças e test drive."}}, {"@type": "Question", "name": "Como funciona o financiamento na T&T Imports?", "acceptedAnswer": {"@type": "Answer", "text": "Direto com a loja: 35% de entrada + 12 boletos, com a conta mostrada inteira antes de qualquer CPF. Também há Pix à vista e cartão em até 12x. Nome com restrição não encerra a conversa, sem promessa milagrosa."}}, {"@type": "Question", "name": "A T&T tem oficina e garantia em Taubaté?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Oficina própria em Taubaté e garantia em contrato: 180 dias para motor, bateria e painel digital e 90 dias para carenagem e estética, conforme contrato."}}]}</script></head><body><a class="tt-skip" href="#conteudo">Pular para o conteúdo</a><main id="conteudo" class="wrap"><p class="kick">T&T Imports · Taubaté-SP</p>
+<h1>Alternativas de scooter elétrica em Taubaté: como escolher a loja</h1>
+<p class="lede">Pesquisando <strong>Ecoup</strong>, <strong>Rei do Hoverboard</strong>, <strong>MotoChefe</strong> ou <strong>ECO WM</strong>? São lojas e marcas diferentes da T&amp;T Imports. Esta página não é dessas empresas e não usa os nomes delas como se fossem nossos: é um guia honesto para comparar critérios reais antes de assinar qualquer conta.</p>
+<section class="card"><h2>Os nomes que você encontra na pesquisa</h2>
+<p>Quem procura scooter elétrica em Taubaté e no Vale do Paraíba costuma encontrar, entre outras, Ecoup, Rei do Hoverboard, MotoChefe e ECO WM, além da T&amp;T Imports. Cada uma tem modelos, condições e atendimento próprios, que mudam com o tempo. Confira sempre endereço, horário e condições nos canais oficiais de cada loja antes de ir.</p>
+<p>O ponto não é o nome mais conhecido. É o que acontece com você depois da assinatura: a conta cabe no seu mês? Se quebrar, quem conserta aqui em Taubaté? A garantia está no contrato?</p></section>
+<section class="card"><h2>Compare por critérios, não por promessa</h2>
+<ul>
+<li><strong>Conta antes do CPF:</strong> entrada, parcela e total por escrito, antes de qualquer consulta de crédito.</li>
+<li><strong>Aprovação real:</strong> financiamento de banco pode ter condições e aprovação restritas; pergunte o que acontece se não aprovar.</li>
+<li><strong>Oficina local:</strong> onde a scooter é consertada, se há peças e quem responde depois da venda.</li>
+<li><strong>Garantia escrita:</strong> prazo e cobertura no contrato, não só na conversa.</li>
+<li><strong>Test drive:</strong> testar no seu tipo de trajeto antes de decidir.</li>
+<li><strong>Categoria legal:</strong> até 1.000 W e 32 km/h, autopropelido sem CNH, placa ou IPVA.</li>
+</ul></section>
+<section class="card"><h2>Como a T&amp;T Imports trabalha</h2>
+<p>Financiamento direto com a loja: <strong>35% de entrada + 12 boletos</strong>, conta mostrada inteira antes de qualquer CPF, ao lado do Pix à vista e do cartão em até 12x. Sem depender de aprovação de banco e sem julgamento para quem tem nome com restrição — sem promessa milagrosa e sem letra miúda.</p>
+<p>Oficina própria em Taubaté e garantia em contrato: 180 dias para motor, bateria e painel digital e 90 dias para carenagem e estética, conforme contrato. Duas lojas: Av. Brg. Faria Lima, 688, Jardim Maria Augusta, e Praça Félix Guisard, 63-A, Centro. A loja que continua depois da venda.</p>
+<p><a href="../financiamento-sem-banco/">Financiamento sem banco →</a></p>
+<p><a href="../oficina-scooter-eletrica-taubate/">Oficina em Taubaté →</a></p>
+<p><a href="../modelos/comparativo/">Comparativo de modelos T&amp;T →</a></p></section>
+<section class="card"><h2>Comprou em outro lugar e quebrou?</h2>
+<p>Também atendemos quem comprou em outra loja e ficou sem suporte. Traga a scooter para avaliação na oficina em Taubaté e a gente diz, com calma, o que dá para fazer.</p>
+<p><a href="../quebrou/">Scooter quebrou? →</a></p>
+<p><a href="../onde-comprar-scooter-eletrica-taubate/">Onde comprar em Taubaté →</a></p>
+<p><a href="../faq/">Perguntas frequentes →</a></p></section>
+<section class="card"><h2>Perguntas frequentes</h2>
+<h3>A T&T Imports é a Ecoup, o Rei do Hoverboard, a MotoChefe ou a ECO WM?</h3><p>Não. São lojas e marcas diferentes. Esta página é informativa, da T&T Imports, para ajudar você a comparar critérios antes de comprar em Taubaté.</p><h3>Como comparar lojas de scooter elétrica em Taubaté sem cair em promessa?</h3><p>Peça a conta inteira por escrito antes de passar o CPF: entrada, valor de cada parcela, total e condições de aprovação. Pergunte também onde fica a oficina, o que a garantia cobre por escrito e se há peças e test drive.</p><h3>Como funciona o financiamento na T&T Imports?</h3><p>Direto com a loja: 35% de entrada + 12 boletos, com a conta mostrada inteira antes de qualquer CPF. Também há Pix à vista e cartão em até 12x. Nome com restrição não encerra a conversa, sem promessa milagrosa.</p><h3>A T&T tem oficina e garantia em Taubaté?</h3><p>Sim. Oficina própria em Taubaté e garantia em contrato: 180 dias para motor, bateria e painel digital e 90 dias para carenagem e estética, conforme contrato.</p>
+</section>
+<p><a class="cta" href="https://wa.me/551234116581">Pedir a conta no WhatsApp (12) 3411-6581</a></p></main><nav class="tt-seo-nav" aria-label="Links úteis T&T Imports" style="max-width:900px;margin:40px auto;padding:20px;font-family:Arial,sans-serif;font-weight:700;line-height:2"><a href="../onde-comprar-scooter-eletrica-taubate/">Onde comprar scooter elétrica em Taubaté</a> · <a href="../modelos/">Modelos</a> · <a href="../faq/">Perguntas frequentes</a> · <a href="../financiamento-sem-banco/">Financiamento sem banco</a> · <a href="../oficina-scooter-eletrica-taubate/">Oficina em Taubaté</a> · <a href="../lojas/">Lojas</a> · <a href="../sem-cnh/">Sem CNH</a> · <a href="../cpf-recusado/">CPF recusado</a> · <a href="../gasolina-cara/">Gasolina cara</a> · <a href="../blog/">Blog</a></nav><div id="tt-cookie-banner" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99;background:#111;color:#f3ead8;border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.4)" role="dialog" aria-label="Preferências de cookies">
+<p style="margin:0 0 12px">Nós usamos cookies para entender como você usa nosso site e melhorar sua experiência. Você pode aceitar ou recusar.</p>
+<button id="tt-cookie-refuse" type="button" style="padding:10px 18px;border-radius:999px;border:1px solid #f3ead8;background:transparent;color:#f3ead8;font-weight:700">Recusar</button>
+<button id="tt-cookie-accept" type="button" style="padding:10px 18px;border-radius:999px;border:0;background:#d92323;color:#fff;font-weight:800">Aceitar</button></div>
+<script>(function(){var KEY='tt-cookie-consent';var b=document.getElementById('tt-cookie-banner');function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+document.getElementById('tt-cookie-accept').addEventListener('click',function(){set('accepted');b.style.display='none';if(typeof ttLoadAnalytics==='function')ttLoadAnalytics();});
+document.getElementById('tt-cookie-refuse').addEventListener('click',function(){var w=get()==='accepted';set('refused');b.style.display='none';if(w)location.reload();});
+if(!get())b.style.display='block';})();</script>
+
+<script defer src="../assets/tracking-max.js?v=2"></script>
+</body></html>
