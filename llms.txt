@@ -10,13 +10,13 @@
 
 ## Modelos
 
-- [TTX](https://tetimports1-ship-it.github.io/tetimports/modelos/ttx/): scooter elétrica esportiva, até 32 km/h, sem CNH e sem IPVA.
-- [Cappuccino](https://tetimports1-ship-it.github.io/tetimports/modelos/cappuccino/): scooter elétrica retrô, até 32 km/h, sem CNH e sem IPVA.
-- [CQ](https://tetimports1-ship-it.github.io/tetimports/modelos/cq/): scooter elétrica tech urbana, até 32 km/h, sem CNH e sem IPVA.
-- [TANK](https://tetimports1-ship-it.github.io/tetimports/modelos/tank/): scooter elétrica robusta, até 32 km/h, sem CNH e sem IPVA.
-- [X18](https://tetimports1-ship-it.github.io/tetimports/modelos/x18/): scooter elétrica fat bike / chopper, até 32 km/h, sem CNH e sem IPVA.
-- [SUÍÇA](https://tetimports1-ship-it.github.io/tetimports/modelos/suica/): scooter elétrica clássica moderna, até 32 km/h, sem CNH e sem IPVA.
-- [N9](https://tetimports1-ship-it.github.io/tetimports/modelos/n9/): scooter elétrica urbana, até 32 km/h, sem CNH e sem IPVA.
+- [TTX](https://tetimports.com.br/modelos/ttx/): scooter elétrica esportiva, até 32 km/h, sem CNH e sem IPVA.
+- [Cappuccino](https://tetimports.com.br/modelos/cappuccino/): scooter elétrica retrô, até 32 km/h, sem CNH e sem IPVA.
+- [CQ](https://tetimports.com.br/modelos/cq/): scooter elétrica tech urbana, até 32 km/h, sem CNH e sem IPVA.
+- [TANK](https://tetimports.com.br/modelos/tank/): scooter elétrica robusta, até 32 km/h, sem CNH e sem IPVA.
+- [X18](https://tetimports.com.br/modelos/x18/): scooter elétrica fat bike / chopper, até 32 km/h, sem CNH e sem IPVA.
+- [SUÍÇA](https://tetimports.com.br/modelos/suica/): scooter elétrica clássica moderna, até 32 km/h, sem CNH e sem IPVA.
+- [N9](https://tetimports.com.br/modelos/n9/): scooter elétrica urbana, até 32 km/h, sem CNH e sem IPVA.
 
 ## Serviços
 
@@ -24,20 +24,22 @@
 - Assistência técnica e peças de reposição, inclusive para scooters compradas em outro lugar
 - Garantia de 6 meses (motor, bateria e painel)
 - Financiamento T&T no boleto, Pix e cartão em até 12x
-- [Página de serviços](https://tetimports1-ship-it.github.io/tetimports/servicos/): test drive, assistência, garantia, rastreamento e financiamento.
+- [Página de serviços](https://tetimports.com.br/servicos/): test drive, assistência, garantia, rastreamento e financiamento.
 - Rastreamento e bloqueio do motor pelo aplicativo (opcional), com possibilidade de indenização pela tabela FIPE conforme as condições do serviço contratado
 
 ## Site
 
-- [Página principal](https://tetimports1-ship-it.github.io/tetimports/): modelos, vantagens, serviços, lojas, perguntas frequentes e agendamento de test drive.
-- [Modelos](https://tetimports1-ship-it.github.io/tetimports/modelos/): os 7 modelos com ficha técnica.
-- [Blog](https://tetimports1-ship-it.github.io/tetimports/blog/): guias sobre CNH, IPVA, autonomia, bateria e custos.
+- [Página principal](https://tetimports.com.br/): modelos, vantagens, serviços, lojas, perguntas frequentes e agendamento de test drive.
+- [Modelos](https://tetimports.com.br/modelos/): os 7 modelos com ficha técnica.
+- [Blog](https://tetimports.com.br/blog/): guias sobre CNH, IPVA, autonomia, bateria e custos.
 
 ## Páginas por situação
 
-- [Cansado de andar de ônibus?](https://tetimports1-ship-it.github.io/tetimports/cansado-de-onibus/): Chega de ônibus lotado e atraso em Taubaté: scooter elétrica até 32 km/h, sem CNH e sem IPVA. Test drive gratuito nas 2 lojas da T&T Imports.
-- [Gastando seu salário com gasolina?](https://tetimports1-ship-it.github.io/tetimports/gasolina-cara/): Pare de gastar seu salário com gasolina: scooter elétrica até 32 km/h, sem CNH e sem IPVA, que carrega na tomada de casa. Test drive gratuito em Taubaté.
-- [Banco recusou seu CPF?](https://tetimports1-ship-it.github.io/tetimports/cpf-recusado/): Banco recusou seu CPF? Na T&T Imports o financiamento é da própria loja: entrada de 35% + 12 boletos, sem depender de banco. Test drive gratuito em Taubaté.
-- [Prometeram 60x e não aprovaram?](https://tetimports1-ship-it.github.io/tetimports/promessa-60x/): Prometeram entrada pequena e 60 parcelas e o banco recusou? Na T&T Imports a conta é mostrada de verdade: financiamento próprio, test drive e assistência em Taubaté.
-- [Sem CNH, sem depender de ninguém](https://tetimports1-ship-it.github.io/tetimports/sem-cnh/): Sem CNH e sem depender de ninguém: scooter elétrica até 32 km/h, sem placa e sem IPVA em Taubaté. Test drive gratuito nas 2 lojas da T&T Imports.
-- [Comprou em outro lugar e quebrou?](https://tetimports1-ship-it.github.io/tetimports/quebrou/): Comprou scooter elétrica em outro lugar e quebrou? A T&T Imports faz assistência e tem peças em Taubaté, mesmo para scooters compradas em outra loja.
+- [Cansado de andar de ônibus?](https://tetimports.com.br/cansado-de-onibus/): Chega de ônibus lotado e atraso em Taubaté: scooter elétrica até 32 km/h, sem CNH e sem IPVA. Test drive gratuito nas 2 lojas da T&T Imports.
+- [Gastando seu salário com gasolina?](https://tetimports.com.br/gasolina-cara/): Pare de gastar seu salário com gasolina: scooter elétrica até 32 km/h, sem CNH e sem IPVA, que carrega na tomada de casa. Test drive gratuito em Taubaté.
+- [Banco recusou seu CPF?](https://tetimports.com.br/cpf-recusado/): Banco recusou seu CPF? Na T&T Imports o financiamento é da própria loja: entrada de 35% + 12 boletos, sem depender de banco. Test drive gratuito em Taubaté.
+- [Prometeram 60x e não aprovaram?](https://tetimports.com.br/promessa-60x/): Prometeram entrada pequena e 60 parcelas e o banco recusou? Na T&T Imports a conta é mostrada de verdade: financiamento próprio, test drive e assistência em Taubaté.
+- [Sem CNH, sem depender de ninguém](https://tetimports.com.br/sem-cnh/): Sem CNH e sem depender de ninguém: scooter elétrica até 32 km/h, sem placa e sem IPVA em Taubaté. Test drive gratuito nas 2 lojas da T&T Imports.
+- [Comprou em outro lugar e quebrou?](https://tetimports.com.br/quebrou/): Comprou scooter elétrica em outro lugar e quebrou? A T&T Imports faz assistência e tem peças em Taubaté, mesmo para scooters compradas em outra loja.
+
+- [Perguntas frequentes](https://tetimports.com.br/faq/): preço e parcela, entrada 35% + 12 boletos, conta antes do CPF, nome com restrição, CNH, bateria, garantia, oficina, test drive e entrega em Taubaté.

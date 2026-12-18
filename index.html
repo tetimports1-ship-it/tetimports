@@ -386,7 +386,7 @@ iframe{display:block;width:100%}
               "name": "Preciso do CPF para simular o parcelamento?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sim. Para simular o parcelamento no boleto ou a assinatura, a equipe analisa o CPF. A análise não gera compromisso."
+                "text": "Não. Aqui a conta aparece antes do CPF: primeiro você vê modelo, entrada, parcela e total. Só depois, se aprovar a conta e quiser seguir, conversamos sobre os próximos passos."
               }
             },
             {
@@ -394,7 +394,7 @@ iframe{display:block;width:100%}
               "name": "E se meu nome tiver restrição?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "A assinatura exige análise e pode não ser aprovada para quem tem restrição. Nesse caso, a equipe apresenta as outras opções de pagamento."
+                "text": "No financiamento da própria loja, quem decide é a loja, não o banco. A gente olha sua situação junto, sem julgamento, e mostra a conta antes de qualquer CPF."
               }
             },
             {
@@ -410,7 +410,7 @@ iframe{display:block;width:100%}
               "name": "Posso pagar no boleto?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sim. A T&T Imports tem financiamento próprio no boleto, com entrada (um percentual do valor da scooter) e o restante em boletos. A simulação é feita com o CPF."
+                "text": "Sim. Financiamento da própria loja: 35% de entrada + 12 boletos, direto com a T&T, sem depender de banco. A conta completa é mostrada antes de qualquer CPF."
               }
             },
             {
@@ -559,7 +559,7 @@ iframe{display:block;width:100%}
 <details><summary>Meu nome tem restrição. Consigo?</summary><p>No financiamento da loja, quem decide é a loja, não o banco. Mostramos a conta antes de qualquer CPF.</p></details>
 <details><summary>Quanto é a entrada?</summary><p>35% + 12 boletos no financiamento T&amp;T. Pix à vista sai mais barato. Conta inteira, sem surpresa.</p></details>
 <details><summary>E se quebrar?</summary><p>Oficina própria em Taubaté e garantia escrita em contrato.</p></details>
-<details><summary>Posso testar antes?</summary><p>Deve. Test drive gratuito, scooter separada e carregada no seu nome.</p></details></div></section>
+<details><summary>Posso testar antes?</summary><p>Deve. Test drive gratuito, scooter separada e carregada no seu nome.</p></details><p style="margin-top:24px"><a class="btn" href="faq/">Todas as perguntas frequentes →</a></p></div></section>
 
 <section class="redbg"><div class="wrap"><p class="kick"><b>10</b> · Agora</p><h2>Traz a proposta que te recusaram.</h2>
 <p class="lede">A gente resolve aqui. Sem julgar. Test drive amanhã às 15h ou às 16h?</p>
@@ -608,4 +608,5 @@ var b=document.getElementById('heroSound');if(b)b.addEventListener('click',funct
 document.getElementById('tt-cookie-accept').addEventListener('click',function(){set('accepted');b.style.display='none';if(typeof ttLoadAnalytics==='function')ttLoadAnalytics();});
 document.getElementById('tt-cookie-refuse').addEventListener('click',function(){var w=get()==='accepted';set('refused');b.style.display='none';if(w)location.reload();});
 if(!get())b.style.display='block';})();</script>
+<script defer src="assets/tracking-max.js?v=1"></script>
 </body></html>
