@@ -31,7 +31,7 @@ document.addEventListener('click',function(e){
   var sec=el.closest('section[id],header,footer');var loc=sec?(sec.id||sec.tagName.toLowerCase()):'body';
   var clean=href.split('?')[0].slice(0,160);
   track('cta_click',{cta_text:text,cta_location:loc,link_url:clean});
-  if(/wa\.me|api\.whatsapp\.com/.test(href)){track('generate_lead',{method:'whatsapp',cta_location:loc,cta_text:text},'Lead');}
+  if(/wa\.me|api\.whatsapp\.com/.test(href)){track('generate_lead',{method:'whatsapp',cta_location:loc,cta_text:text},'Lead');track('whatsapp_click',{cta_location:loc,cta_text:text});if(/CONTA/i.test(text)||/CONTA/.test(href))track('conta_click',{cta_location:loc});if(/TESTE|test drive/i.test(text))track('test_drive_click',{cta_location:loc,cta_text:text},'Schedule');}
   else if(href.indexOf('tel:')===0){track('generate_lead',{method:'phone',cta_location:loc},'Lead');}
   else if(/docs\.google\.com\/forms|test-drive/.test(href)){track('test_drive_click',{cta_location:loc,cta_text:text},'Schedule');}
   else if(/g\.page|google\.[^/]+\/maps|maps\.google|goo\.gl\/maps/.test(href)){track('directions_or_review_click',{link_url:clean,cta_location:loc},'FindLocation');}
@@ -49,8 +49,8 @@ if(search){var st;search.addEventListener('input',function(){clearTimeout(st);st
 /* Formulaire test drive (iframe Google Forms): vue + interaction proxy, aucun contenu lu */
 document.querySelectorAll('iframe').forEach(function(f){
   var label=(f.getAttribute('title')||'iframe').slice(0,80),seen=false;
-  if('IntersectionObserver'in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&!seen){seen=true;track('form_view',{form_name:label},'FormView',true);}});},{threshold:.35}).observe(f);}
-  ['mouseenter','focus','touchstart'].forEach(function(ev){f.addEventListener(ev,function(){track('form_interaction_proxy',{form_name:label,interaction:ev},'FormInteraction',true);},{once:true,passive:true});});
+  if('IntersectionObserver'in window){new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&!seen){seen=true;track('form_view',{form_name:label},'FormView',true);track('test_drive_form_view',{form_name:label},'TestDriveFormView',true);}});},{threshold:.35}).observe(f);}
+  ['mouseenter','focus','touchstart'].forEach(function(ev){f.addEventListener(ev,function(){track('form_interaction_proxy',{form_name:label,interaction:ev},'FormInteraction',true);track('test_drive_form_interaction',{form_name:label,interaction:ev},'TestDriveFormInteraction',true);},{once:true,passive:true});});
 });
 /* Vidéos: play, progression, fin, son */
 function bindVideo(v){
