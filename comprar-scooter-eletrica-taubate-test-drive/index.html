@@ -137,6 +137,25 @@ h1 a,h2 a,h3 a{color:var(--tt-ink)!important}
 .cta:hover,.btn-primary:hover{background-color:var(--tt-action-hover)!important;color:#fff!important}
 .btn-secondary,.cta-secondary{background-color:var(--tt-ink)!important;color:var(--tt-bg)!important}
 a.bg-emerald-500{background-color:var(--tt-action)!important;color:#fff!important;box-shadow:none!important}a.bg-emerald-500:hover{background-color:var(--tt-action-hover)!important}:focus-visible{outline:3px solid var(--tt-ink);outline-offset:3px}
+</style><style id="tt-ux9">
+/* 9 lois UX Matteo 25/12/2026 + 60-30-10: rouge = action seulement */
+.cta,.btn-primary,#tt-wa{min-height:56px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+a.cta:active,.btn-primary:active,#tt-wa:active,.tt-opts button:active{transform:scale(.97)}
+.cta,.btn-primary,#tt-wa,.tt-opts button{transition:transform .08s ease,background-color .12s ease}
+.tt-opts button{min-height:56px;padding:14px 18px}
+.tt-opts button[aria-pressed="true"]::before{content:"✓ "}
+#tt-progress{height:8px;border-radius:99px;background:rgba(246,239,227,.25);margin:0 0 18px;overflow:hidden}
+#tt-progress i{display:block;height:100%;width:0;background:#f6efe3;border-radius:99px;transition:width .25s ease}
+#tt-progress-label{font-size:14px;font-weight:800;margin:0 0 6px;opacity:.9}
+#tt-resumo.tt-done{background:#f6efe3;color:#1a1815;border-radius:12px;padding:14px 16px;font-weight:800}
+.tt-sticky-cta{display:none}
+@media(max-width:760px){
+ .tt-sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60}
+ .tt-sticky-cta a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;background:#d92323;color:#fff!important;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 8px 24px rgba(18,17,16,.35);padding:0 18px;text-align:center}
+ .tt-sticky-cta a:active{transform:scale(.98)}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.cta,.btn-primary,#tt-wa,.tt-opts button,#tt-progress i{transition:none}}
 </style></head><body><a class="tt-skip" href="#conteudo">Pular para o conteúdo</a><main id="conteudo" class="wrap"><p class="kick">T&T Imports · Taubaté-SP</p><h1>Quer testar sem compromisso em Taubaté?</h1><div class="resposta-curta" style="background:#f6efe3;color:#1a1815;padding:18px 20px;margin:22px 0;border-radius:14px;border-left:5px solid #c8102e"><h2 style="margin:0 0 8px;font-size:19px;font-weight:900">Onde comprar scooter elétrica em Taubaté testando antes?</h2><p style="margin:0 0 10px;line-height:1.55"><strong>Resposta curta:</strong> A T&amp;T Imports vende scooters elétricas de até 32 km/h em duas lojas de Taubaté e oferece test drive gratuito com a scooter separada e carregada. O cliente testa o modelo, vê a conta antes do CPF e decide sem pressão. A garantia é escrita em contrato: 180 dias para motor, bateria e painel.</p></div><section id="agendar" style="background:#1a1815;color:#f6efe3;padding:22px;margin:24px 0;border-radius:14px" aria-label="Agendar test drive">
 <p style="margin:0 0 6px;font-weight:900;font-size:22px">2 perguntas. Depois você escolhe o horário.</p>
 <p style="margin:0 0 16px;line-height:1.5">A scooter fica separada e carregada no seu nome. Sem CPF, sem compromisso de compra. A confirmação do horário vem na resposta do WhatsApp.</p>
@@ -192,4 +211,23 @@ document.getElementById('tt-cookie-refuse').addEventListener('click',function(){
 if(!get())b.style.display='block';})();</script>
 
 <script defer src="../assets/tracking-max.js?v=2"></script>
-</body></html>
+<div class="tt-sticky-cta"><a href="https://wa.me/551234116581?text=TESTE%20-%20Quero%20agendar%20um%20test%20drive%20sem%20compromisso%20em%20Taubat%C3%A9." target="_blank" rel="noopener">Confirmar no WhatsApp</a></div><script id="tt-ux9-js">(function(){
+var sec=document.getElementById('agendar');if(!sec)return;
+var groups=[].slice.call(sec.querySelectorAll('.tt-opts'));
+var label=document.createElement('p');label.id='tt-progress-label';label.textContent='0 de 3 respostas';
+var bar=document.createElement('div');bar.id='tt-progress';bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','3');bar.setAttribute('aria-valuenow','0');
+var fill=document.createElement('i');bar.appendChild(fill);
+var first=sec.querySelector('fieldset');sec.insertBefore(label,first);sec.insertBefore(bar,first);
+var sticky=document.querySelector('.tt-sticky-cta a');var wa=document.getElementById('tt-wa');var resumo=document.getElementById('tt-resumo');
+function sync(){var done=groups.filter(function(g){return g.querySelector('[aria-pressed="true"]')}).length;
+ fill.style.width=(done/3*100)+'%';bar.setAttribute('aria-valuenow',done);
+ label.textContent=done===3?'Pronto! Só falta enviar no WhatsApp.':(done+' de 3 respostas');
+ if(sticky&&wa)sticky.href=wa.href;
+ if(resumo)resumo.classList.toggle('tt-done',done===3);}
+groups.forEach(function(g,idx){g.addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;
+ setTimeout(sync,0);
+ var next=groups[idx+1];var target=next?next.closest('fieldset'):document.getElementById('tt-nome');
+ if(target)setTimeout(function(){target.scrollIntoView({behavior:'smooth',block:'center'})},120);});});
+var nome=document.getElementById('tt-nome');if(nome)nome.addEventListener('input',sync);
+sync();})();
+</script></body></html>

@@ -231,6 +231,26 @@ h1 a,h2 a,h3 a{color:var(--tt-ink)!important}
 .cta:hover,.btn-primary:hover{background-color:var(--tt-action-hover)!important;color:#fff!important}
 .btn-secondary,.cta-secondary{background-color:var(--tt-ink)!important;color:var(--tt-bg)!important}
 a.bg-emerald-500{background-color:var(--tt-action)!important;color:#fff!important;box-shadow:none!important}a.bg-emerald-500:hover{background-color:var(--tt-action-hover)!important}:focus-visible{outline:3px solid var(--tt-ink);outline-offset:3px}
+</style><style id="tt-ux9">
+/* 9 lois UX Matteo 25/12/2026 + 60-30-10: rouge = action seulement */
+.cta,.btn-primary,#tt-wa{min-height:56px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+a.cta:active,.btn-primary:active,#tt-wa:active,.tt-opts button:active{transform:scale(.97)}
+.cta,.btn-primary,#tt-wa,.tt-opts button{transition:transform .08s ease,background-color .12s ease}
+.tt-opts button{min-height:56px;padding:14px 18px}
+.tt-opts button[aria-pressed="true"]::before{content:"✓ "}
+#tt-progress{height:8px;border-radius:99px;background:rgba(246,239,227,.25);margin:0 0 18px;overflow:hidden}
+#tt-progress i{display:block;height:100%;width:0;background:#f6efe3;border-radius:99px;transition:width .25s ease}
+#tt-progress-label{font-size:14px;font-weight:800;margin:0 0 6px;opacity:.9}
+#tt-resumo.tt-done{background:#f6efe3;color:#1a1815;border-radius:12px;padding:14px 16px;font-weight:800}
+.tt-sticky-cta{display:none}
+@media(max-width:760px){
+ .tt-sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60}
+ .tt-sticky-cta a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;background:#d92323;color:#fff!important;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 8px 24px rgba(18,17,16,.35);padding:0 18px;text-align:center}
+ .tt-sticky-cta a:active{transform:scale(.98)}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px){a[class*="bottom-5"]{display:none!important}}
+@media(prefers-reduced-motion:reduce){.cta,.btn-primary,#tt-wa,.tt-opts button,#tt-progress i{transition:none}}
 </style></head>
 <body class="antialiased selection:bg-brand-blue selection:text-white"><a class="tt-skip" href="#conteudo">Pular para o conteúdo</a>
 
@@ -524,5 +544,5 @@ a.bg-emerald-500{background-color:var(--tt-action)!important;color:#fff!importan
         })();
     </script>
 <script defer src="../assets/tracking-max.js?v=2"></script>
-</body>
+<div class="tt-sticky-cta"><a href="https://wa.me/551234116581?text=CONTA%20-%20Quero%20ver%20a%20conta%20completa%20antes%20do%20CPF." target="_blank" rel="noopener">Ver a conta no WhatsApp — CONTA</a></div></body>
 </html>
