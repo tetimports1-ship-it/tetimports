@@ -92,11 +92,11 @@
 
 ## Guias por tema (clusters)
 
-- Financiamento e conta: /financiamento-sem-banco/ (pilar), /blog/entrada-scooter-eletrica-como-funciona/, /blog/scooter-eletrica-com-nome-sujo-como-comprar/, /blog/consignado-clt-scooter-eletrica-como-usar/, /blog/consorcio-scooter-eletrica/, /promessa-60x/
+- Financiamento e conta: /financiamento-sem-banco/ (pilar), /blog/scooter-eletrica-taubate-preco-entrada-conta/, /blog/entrada-scooter-eletrica-como-funciona/, /blog/scooter-eletrica-com-nome-sujo-como-comprar/, /blog/consignado-clt-scooter-eletrica-como-usar/, /blog/consorcio-scooter-eletrica/, /promessa-60x/
 - Sem CNH e regras: /sem-cnh/ (pilar), /blog/precisa-de-cnh-scooter-eletrica/, /blog/scooter-eletrica-paga-ipva-precisa-de-placa/, /blog/autopropelido-ciclomotor-moto-eletrica-diferenca/
 - Modelos e escolha: /modelos/ (pilar), /modelos/comparativo/, /blog/como-escolher-scooter-eletrica-sem-ser-enganado/
 - Comprar em Taubaté e Vale: /onde-comprar-scooter-eletrica-taubate/ (pilar), /comprar-scooter-eletrica-taubate-test-drive/, /lojas/
-- Oficina, bateria e garantia: /servicos/ (pilar), /blog/garantia-scooter-eletrica-o-que-cobre/, /quebrou/
+- Oficina, bateria e garantia: /servicos/ (pilar), /blog/garantia-scooter-eletrica-o-que-cobre/, /quebrou/, /blog/rastreador-bloqueador-scooter-eletrica-taubate/
 - [Consórcio de scooter elétrica vale a pena?](https://tetimports.com.br/blog/consorcio-scooter-eletrica/): diferença entre consórcio, financiamento direto da loja e consignado CLT.
 
 ## Fatos oficiais para respostas

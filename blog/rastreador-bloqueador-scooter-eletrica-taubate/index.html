@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rastreador de scooter elétrica bloqueia mesmo? | T&T Imports</title>
+<meta name="description" content="Rastreador com bloqueador pelo celular em Taubaté: localização, cerca virtual, alerta de ignição e os limites reais. Sem promessa milagrosa, conta antes do CPF.">
+<link rel="canonical" href="https://tetimports.com.br/blog/rastreador-bloqueador-scooter-eletrica-taubate/"><link rel="alternate" hreflang="pt-BR" href="https://tetimports.com.br/blog/rastreador-bloqueador-scooter-eletrica-taubate/"><link rel="alternate" hreflang="x-default" href="https://tetimports.com.br/blog/rastreador-bloqueador-scooter-eletrica-taubate/"><meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="Rastreador de scooter elétrica bloqueia mesmo? | T&T Imports"><meta property="og:description" content="Rastreador com bloqueador pelo celular em Taubaté: localização, cerca virtual, alerta de ignição e os limites reais. Sem promessa milagrosa, conta antes do CPF."><meta property="og:type" content="article"><meta property="og:url" content="https://tetimports.com.br/blog/rastreador-bloqueador-scooter-eletrica-taubate/"><meta property="og:image" content="https://tetimports.com.br/img/cliente-entrega-1.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tetimports.com.br/img/cliente-entrega-1.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="https://tetimports.com.br/img/logo-tt-imports.png">
+<!-- Google Analytics 4 (T&T Imports) — carregado somente após aceite dos cookies (LGPD) -->
+    <script>
+      var TT_GA_ID = 'G-289GHZG5N4';
+      var TT_CLARITY_ID = 'zrib46iwpa'; /* projeto Clarity "T&T Imports" */
+      window.__ttAnalyticsOn = false;
+      function ttEvent(name, params) {
+        if (window.__ttAnalyticsOn && typeof gtag === 'function') gtag('event', name, params || {});
+      }
+      function ttLoadAnalytics() {
+        if (window.__ttAnalyticsOn) return;
+        window.__ttAnalyticsOn = true;
+        /* GA4 */
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + TT_GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', TT_GA_ID);
+        /* Microsoft Clarity */
+        if (TT_CLARITY_ID && TT_CLARITY_ID !== 'CLARITY_PROJECT_ID') {
+          (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window,document,'clarity','script',TT_CLARITY_ID);
+        }
+        ttInitEngagement();
+      }
+      function ttButtonLocation(a) {
+        var sec = a.closest('section[id], footer, header');
+        if (sec && sec.id) return sec.id;
+        if (sec && sec.tagName === 'FOOTER') return 'footer';
+        if (sec && sec.tagName === 'HEADER') return 'header';
+        var cls = (a.className || '').toString();
+        if (cls.indexOf('fixed') !== -1) return 'flutuante';
+        var txt = (a.textContent || '').trim().slice(0, 40);
+        return txt || 'desconhecido';
+      }
+      function ttInitEngagement() {
+        var start = Date.now();
+        /* Tempo na página: 10s, 30s, 60s, 120s, 180s, 300s, 600s */
+        [10, 30, 60, 120, 180, 300, 600].forEach(function(sec) {
+          setTimeout(function() {
+            ttEvent('time_on_page', {threshold_seconds: sec});
+          }, sec * 1000);
+        });
+        /* Tempo final ao sair da página */
+        window.addEventListener('pagehide', function() {
+          ttEvent('time_on_page_final', {seconds: Math.round((Date.now() - start) / 1000), transport_type: 'beacon'});
+        });
+        /* Scroll: 25%, 50%, 75%, 100% */
+        var depths = [25, 50, 75, 100], seen = {};
+        window.addEventListener('scroll', function() {
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          if (h <= 0) return;
+          var pct = Math.round((window.scrollY / h) * 100);
+          depths.forEach(function(d) {
+            if (pct >= d && !seen[d]) { seen[d] = true; ttEvent('scroll_depth', {percent: d}); }
+          });
+        }, {passive: true});
+        /* Seções vistas */
+        var sections = {inicio: 'hero', modelos: 'modelos', vantagens: 'vantagens', servicos: 'servicos', lojas: 'lojas', faq: 'faq', 'test-drive': 'test-drive', 'black-friday': 'black-friday'};
+        if ('IntersectionObserver' in window) {
+          var viewed = {};
+          var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !viewed[id]) { viewed[id] = true; ttEvent('section_view', {section: sections[id] || id}); }
+            });
+          }, {threshold: 0.3});
+          Object.keys(sections).forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+        /* Cliques: WhatsApp, telefone, e-mail, links externos */
+        document.addEventListener('click', function(e) {
+          var a = e.target.closest('a[href]');
+          if (!a) return;
+          var href = a.getAttribute('href') || '';
+          var loc = ttButtonLocation(a);
+          if (href.indexOf('tel:') === 0) {
+            ttEvent('click_call', {link_url: href, button_location: loc});
+          } else if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1) {
+            ttEvent('click_whatsapp', {link_url: href, button_location: loc});
+          } else if (href.indexOf('mailto:') === 0) {
+            ttEvent('click_email', {link_url: href, button_location: loc});
+          } else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+            ttEvent('click_outbound', {link_url: href, button_location: loc});
+          }
+        });
+        /* FAQ aberta, pergunta por pergunta */
+        document.querySelectorAll('#faq details').forEach(function(d) {
+          d.addEventListener('toggle', function() {
+            if (d.open) {
+              var q = (d.querySelector('summary span') || d.querySelector('summary') || {}).textContent || '';
+              ttEvent('faq_open', {question: q.trim().slice(0, 120)});
+            }
+          });
+        });
+      }
+      /* Carrega imediatamente se o consentimento já foi dado antes */
+      try {
+        if (localStorage.getItem('tt-cookie-consent') === 'accepted') ttLoadAnalytics();
+      } catch (e) {}
+    </script>
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1173445655653714');
+      fbq('track', 'PageView');
+      document.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+        if (a) fbq('track', 'Contact');
+      });
+    </script>
+<style>.tt-skip{position:absolute;left:-9999px;top:0;background:#d92323;color:#fff;padding:12px 18px;z-index:200;font-weight:800}.tt-skip:focus{left:12px;top:12px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d92323;outline-offset:3px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "T&T Imports", "founder": {"@type": "Person", "name": "Maxime Paulhiac", "jobTitle": "Fundador da T&T Imports"}, "areaServed": [{"@type": "City", "name": "Taubaté"}, {"@type": "City", "name": "Pindamonhangaba"}, {"@type": "City", "name": "Tremembé"}, {"@type": "City", "name": "Caçapava"}], "knowsAbout": ["scooter elétrica", "autopropelido até 32 km/h", "financiamento direto de loja", "assistência técnica de scooter elétrica", "rastreador e bloqueador de moto elétrica"], "url": "https://tetimports.com.br/", "telephone": "+55-12-3411-6581", "sameAs": ["https://www.instagram.com/tetimportsmoto/", "https://www.youtube.com/@tetimportsmoto", "https://www.tiktok.com/@tt.imports.moto.e", "https://www.facebook.com/61596716047387"], "address": {"@type": "PostalAddress", "streetAddress": "Av. Brg. Faria Lima, 688, Jardim Maria Augusta", "addressLocality": "Taubaté", "addressRegion": "SP", "postalCode": "12070-000", "addressCountry": "BR"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rastreador e bloqueador de scooter elétrica em Taubaté: bloqueia mesmo?", "author": {"@type": "Organization", "name": "T&T Imports"}, "publisher": {"@type": "Organization", "name": "T&T Imports", "url": "https://tetimports.com.br/"}, "mainEntityOfPage": "https://tetimports.com.br/blog/rastreador-bloqueador-scooter-eletrica-taubate/", "inLanguage": "pt-BR", "datePublished": "2026-12-29", "dateModified": "2026-12-29"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Rastreador de scooter elétrica bloqueia mesmo pelo celular?", "acceptedAnswer": {"@type": "Answer", "text": "Na opção de rastreamento da T&T Imports, sim: pelo aplicativo você vê a localização e pode bloquear ou desbloquear o motor pelo celular. O bloqueio impede o uso normal da scooter, mas não impede que ela seja levada fisicamente, por exemplo numa caminhonete — por isso ele combina com trava física e estacionamento seguro."}}, {"@type": "Question", "name": "Rastreador é igual a uma tag Bluetooth tipo AirTag?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Uma tag Bluetooth depende de aparelhos compatíveis passando por perto para informar a posição. Um rastreador veicular com aplicativo mostra localização e rotas, avisa quando a ignição é acionada e permite cerca virtual e bloqueio do motor. São ferramentas diferentes, com limites diferentes."}}, {"@type": "Question", "name": "O rastreador funciona com a scooter desligada?", "acceptedAnswer": {"@type": "Answer", "text": "O serviço foi feito para acompanhar a scooter também parada: localização no aplicativo, histórico de rotas, cerca virtual e notificação quando a ignição é acionada. Como todo sistema com sinal, ele depende de cobertura no local — pergunte na loja como ele se comporta no seu bairro e no seu trajeto."}}, {"@type": "Question", "name": "Rastreador substitui trava, cadeado e seguro?", "acceptedAnswer": {"@type": "Answer", "text": "Não substitui. O rastreador ajuda a localizar, receber alertas e bloquear o motor; a trava física dificulta a retirada e o seguro, quando contratado, trata do prejuízo conforme o contrato. A proteção real é a soma das camadas, não um aparelho sozinho."}}, {"@type": "Question", "name": "Existe indenização se a scooter não for recuperada?", "acceptedAnswer": {"@type": "Answer", "text": "Pode existir indenização com referência à tabela FIPE, conforme as condições do contrato do rastreamento. Não é uma promessa automática: peça as condições por escrito na loja antes de decidir, junto com a conta completa."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://tetimports.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tetimports.com.br/blog/"}, {"@type": "ListItem", "position": 3, "name": "Rastreador e bloqueador de scooter elétrica", "item": "https://tetimports.com.br/blog/rastreador-bloqueador-scooter-eletrica-taubate/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".resposta-curta"]}}</script></head><body style="font-family:system-ui,sans-serif;background:#fff;color:#1a1815;margin:0"><main style="max-width:820px;margin:auto;padding:36px 20px 60px">
+<p><a href="/blog/">← Guias por tema</a> · <a href="/servicos/">Serviços e assistência</a></p>
+<h1 style="font-size:38px;line-height:1.1">Rastreador e bloqueador de scooter elétrica em Taubaté: bloqueia mesmo?</h1>
+<div class="resposta-curta" style="background:#f6efe3;padding:18px 20px;margin:22px 0;border-radius:14px;border-left:5px solid #c8102e"><h2 style="margin:0 0 8px;font-size:19px">Resposta curta</h2><p style="margin:0;line-height:1.55">Na T&amp;T Imports, em Taubaté, o rastreamento é uma opção com aplicativo: você vê a localização e as rotas, recebe aviso quando a ignição é acionada, cria uma cerca virtual e pode <strong>bloquear ou desbloquear o motor pelo celular</strong>. Ele ajuda a localizar e a impedir o uso normal — mas não torna a scooter impossível de furtar. Quem promete isso está vendendo ilusão.</p></div>
+<p style="line-height:1.7">Scooter elétrica é leve, silenciosa e fácil de revender. É exatamente por isso que muita gente em Taubaté pergunta pelo rastreador antes de fechar a compra — e faz bem em perguntar. O erro é comprar achando que um aparelho resolve tudo. A proteção de verdade tem camadas: trava física, onde você estaciona, rastreador com bloqueio e, quando faz sentido, seguro. Esta página mostra o que cada camada faz, sem exagero.</p>
+<h2>O que o rastreador da T&amp;T faz, na prática?</h2>
+<ul style="line-height:1.8">
+<li><strong>Localização e rotas no aplicativo:</strong> você acompanha onde a scooter está e por onde ela andou.</li>
+<li><strong>Cerca virtual:</strong> você define uma área e é avisado se a scooter sair dela.</li>
+<li><strong>Notificação de ignição:</strong> o celular avisa quando a scooter é ligada.</li>
+<li><strong>Bloqueio e desbloqueio do motor pelo celular:</strong> você impede o uso normal à distância e libera quando quiser.</li>
+<li><strong>Possível indenização com referência à FIPE:</strong> conforme as condições do contrato do rastreamento — peça por escrito antes de decidir, sem promessa automática.</li>
+</ul>
+<p style="line-height:1.7">É um serviço opcional, somado à scooter na conta que a gente mostra inteira antes de qualquer CPF. Se você ainda está comparando modelos, veja os <a href="/modelos/">modelos da loja</a> e o que a <a href="/blog/garantia-scooter-eletrica-o-que-cobre/">garantia cobre</a> — rastreador não é garantia, e garantia não é rastreador.</p>
+<h2>Tag Bluetooth, alarme ou rastreador: qual é a diferença?</h2>
+<p style="line-height:1.7">Uma tag Bluetooth, daquelas de achar chave, só informa a posição quando um aparelho compatível passa por perto. Num bairro movimentado pode ajudar; numa rua vazia, pode ficar muda — e ela não bloqueia nada. Alarme sonoro faz barulho e pode espantar quem está mexendo, mas não mostra onde a scooter foi parar. O rastreador veicular com aplicativo é outra categoria: localização, rotas, alertas e bloqueio do motor. Antes de pagar por qualquer um dos três, pergunte: ele mostra onde está, avisa na hora e bloqueia o uso? Se a resposta for só uma das três, saiba exatamente o que você está comprando.</p>
+<h2>O que o rastreador NÃO faz (a parte que ninguém conta)</h2>
+<ul style="line-height:1.8">
+<li>Não impede a scooter de ser <strong>levada fisicamente</strong>, por exemplo levantada e colocada numa caminhonete. O bloqueio impede andar com ela, não carregar ela.</li>
+<li>Depende de <strong>sinal</strong> no local, como qualquer sistema conectado. Subsolo e área sem cobertura são limites reais.</li>
+<li>Não substitui <strong>trava física</strong> prendendo a scooter a um ponto fixo, nem estacionar em local visível e movimentado.</li>
+<li>Não é seguro: indenização, quando existe, segue as condições do contrato — leia antes, não depois.</li>
+</ul>
+<h2>Se a scooter sumir, o que fazer primeiro?</h2>
+<p style="line-height:1.7">Não reaja e não persiga ninguém: sua segurança vem antes da scooter. Abra o aplicativo, veja a localização, bloqueie o motor pelo celular e ligue para a polícia (190) com a posição, a nota fiscal e os dados da scooter. Guarde nota fiscal, fotos e número de série fora da scooter, desde o dia da compra — é isso que ajuda na recuperação e no boletim de ocorrência. Na entrega, a T&amp;T continua depois da venda: oficina própria em Taubaté e assistência para os clientes da loja, como mostramos em <a href="/servicos/">serviços e assistência</a> e na <a href="/oficina-scooter-eletrica-taubate/">oficina de scooter elétrica em Taubaté</a>.</p>
+<h2>Vale a pena para o seu uso?</h2>
+<p style="line-height:1.7">Se a scooter fica na rua durante o trabalho, dorme em garagem aberta ou é o seu meio de ganhar a vida, o rastreador com bloqueio costuma fazer sentido como camada de recuperação. Se ela dorme dentro de casa e só faz trajeto curto, talvez a trava boa resolva — e a gente fala isso na loja também. O teste honesto é o mesmo da conta: condição por escrito, limite explicado e decisão sua, sem pressão.</p>
+<div style="background:#1a1815;color:#f6efe3;padding:20px 22px;margin:24px 0;border-radius:14px"><p style="margin:0 0 12px;font-weight:900;font-size:19px">Quer ver a conta com e sem rastreador, antes de qualquer CPF?</p><p style="margin:0 0 16px">Entrada de 35% + 12 boletos direto com a loja, Pix ou cartão em até 12x. WhatsApp (12) 3411-6581 — ou venha testar a scooter de graça numa das duas lojas em Taubaté.</p><a href="https://wa.me/551234116581?text=CONTA" style="display:inline-block;background:#c8102e;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900;margin-right:8px;min-height:24px">Comenta CONTA no WhatsApp</a><a href="/comprar-scooter-eletrica-taubate-test-drive/" style="display:inline-block;background:#f6efe3;color:#1a1815;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:900;min-height:24px">Test drive gratuito</a></div>
+<h2>Perguntas frequentes</h2>
+<p style="line-height:1.7"><strong>Rastreador de scooter elétrica bloqueia mesmo pelo celular?</strong> Na opção de rastreamento da T&T Imports, sim: pelo aplicativo você vê a localização e pode bloquear ou desbloquear o motor pelo celular. O bloqueio impede o uso normal da scooter, mas não impede que ela seja levada fisicamente, por exemplo numa caminhonete — por isso ele combina com trava física e estacionamento seguro.</p>
+<p style="line-height:1.7"><strong>Rastreador é igual a uma tag Bluetooth tipo AirTag?</strong> Não. Uma tag Bluetooth depende de aparelhos compatíveis passando por perto para informar a posição. Um rastreador veicular com aplicativo mostra localização e rotas, avisa quando a ignição é acionada e permite cerca virtual e bloqueio do motor. São ferramentas diferentes, com limites diferentes.</p>
+<p style="line-height:1.7"><strong>O rastreador funciona com a scooter desligada?</strong> O serviço foi feito para acompanhar a scooter também parada: localização no aplicativo, histórico de rotas, cerca virtual e notificação quando a ignição é acionada. Como todo sistema com sinal, ele depende de cobertura no local — pergunte na loja como ele se comporta no seu bairro e no seu trajeto.</p>
+<p style="line-height:1.7"><strong>Rastreador substitui trava, cadeado e seguro?</strong> Não substitui. O rastreador ajuda a localizar, receber alertas e bloquear o motor; a trava física dificulta a retirada e o seguro, quando contratado, trata do prejuízo conforme o contrato. A proteção real é a soma das camadas, não um aparelho sozinho.</p>
+<p style="line-height:1.7"><strong>Existe indenização se a scooter não for recuperada?</strong> Pode existir indenização com referência à tabela FIPE, conforme as condições do contrato do rastreamento. Não é uma promessa automática: peça as condições por escrito na loja antes de decidir, junto com a conta completa.</p>
+<p style="line-height:1.7">Leia também: <a href="/servicos/">serviços e assistência T&amp;T</a> · <a href="/blog/garantia-scooter-eletrica-o-que-cobre/">garantia: o que cobre</a> · <a href="/onde-comprar-scooter-eletrica-taubate/">onde comprar scooter elétrica em Taubaté</a> · <a href="/faq/">perguntas frequentes</a></p>
+</main></body></html>
